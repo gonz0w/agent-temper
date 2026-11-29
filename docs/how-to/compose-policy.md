@@ -60,6 +60,10 @@ or manual steps, allowed executors, limits, expected outcomes and evidence.
 Separate check applicability from execution permission and executor availability.
 Review the concrete diff; prose/configuration can alter consequential behavior.
 
+See the [Quay inventory report walkthrough](../../examples/verification-cadence.md)
+for one change mapped to early tests, required CI, and release checks. Each check
+shows what it catches and why it belongs at that stage.
+
 An owner-approved [method-maintenance policy](../../templates/method-maintenance.md)
 can settle repeated passive-source work once. Fill its exact eligibility, trusted
 inputs, allowed tools/hosts, exclusions, review and integration gates. Record any

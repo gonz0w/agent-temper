@@ -51,6 +51,14 @@ It selects individual practices rather than claiming full adoption of a framewor
 | [Shape Up: Set Boundaries](https://basecamp.com/shapeup/1.2-chapter-03) | Set outcome and effort boundaries before expanding a solution. Temper retains an authoritative issue backlog and project-specific budgets. |
 | [Shape Up: The Betting Table](https://basecamp.com/shapeup/2.2-chapter-08) | Deliberate selection and a limit on automatic extensions. Temper checkpoints and replans exhausted attempts; it does not impose six-week cycles or waive required quality gates. |
 
+The UI and UX profile draws on these upstream instructions, reviewed on 2026-11-29.
+
+| Source | Selected practice and adaptation |
+| --- | --- |
+| [Impeccable](https://github.com/pbakaus/impeccable/blob/main/.agents/skills/impeccable/SKILL.md) | Start from the visitor's task and current visual system. Distinguish design judgment from technical evidence. |
+| [Taste Skill](https://github.com/Leonxlnx/taste-skill/blob/main/skills/taste-skill/SKILL.md) | Use factual product material and review the rendered result at useful sizes. Temper leaves styling and check tools to the project. |
+| [Hallmark](https://github.com/Nutlope/hallmark/blob/main/skills/hallmark/references/redesign.md) | Identify working behavior before a redesign and exercise it after. Use the existing review for evidence and judgment. |
+
 Vendor guidance supplies examples, not required products. The research studies use
 different tasks and setups and do not establish the effect of Agent Temper.
 Official pages can move or restrict automated access. Offline link checks do not

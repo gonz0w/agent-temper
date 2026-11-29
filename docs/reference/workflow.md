@@ -14,10 +14,11 @@ more than one row.
 
 | Before this action | Read the linked guidance and local rules for the same action |
 | --- | --- |
-| Select, resume, or reprioritize work | [Select ready work](#select-ready-work) and the selected tracker profile. On resumption, check the [continuation record](#leave-a-usable-continuation). |
+| Select, resume, or reprioritize work | [Select ready work](#select-ready-work) and the selected tracker profile. On resumption, check the [continuation record](#leave-a-usable-continuation) and [recheck context and evidence](#prepare-relevant-context). |
 | Investigate, design, or change scope | [Discover and decide](#discover-and-decide), [coordinate work and findings](#coordinate-work-and-findings), and affected contracts, decision rights, and attempt limits. |
 | Edit behavior or plan checks | [Default development loop](#default-development-loop), [choose checks](verification.md#choose-checks-by-change-and-consequence), and applicable test-first, execution, and verification rules. |
 | Write or edit documentation | [Documentation standard](documentation.md), canonical sources and local documentation checks. If prose changes behavior, authority or gates, include the corresponding policy and verification rules. |
+| Brief or start a delegated assignment | [Prepare relevant context](#prepare-relevant-context), [coordinate work](#coordinate-work-and-findings), and local delegation and resource rules. |
 | Review or integrate | [Review and integrate](#review-and-integrate), [review the result](verification.md#review-the-result), and local review, required checks, and merge authority. |
 | Publish, deploy, or operate | [Release and operate](#release-and-operate) and the local release, operations, approval, and recovery rules. |
 | Generate substantial output or clean up artifacts | [Artifact lifecycle](artifact-lifecycle.md) and local storage, retention, recovery, and cleanup authority. |

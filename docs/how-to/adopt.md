@@ -157,7 +157,9 @@ SH
 
 Replace all template placeholders. Link the method entry section, project
 startup section, selected tracker rules, and adoption record from the agent
-entry point. In project policy, route each work step to the exact local rule
+entry point. Point the tracker rules link at the local procedure when the project
+has no selected tracker profile. In project policy, route each work step to the
+exact local rule
 and applicable exceptions. Record selected dependencies without requiring
 unrelated policy modules at startup. Add a short README link to project policy.
 Retain only the templates the project actually uses.

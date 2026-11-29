@@ -7,8 +7,9 @@ selected work item with its discussion in
 priority, dependencies, and continuation.
 
 Use the [reading paths]({{FRAMEWORK_PATH}}/docs/reference/workflow.md#find-the-guidance-for-your-next-step)
-and local policy routes before each affected action. Use the selected
-[work profile]({{TRACKER_PROFILE_PATH}}) for tracker actions. Check which
+and local policy routes before each affected action. Use the
+[recorded tracker rules]({{TRACKER_RULES_PATH}}) and any selected work profile
+for tracker actions. Check which
 profiles, rules, and current exceptions apply. Stop dependent work if required
 policy or authority is missing or conflicts.
 

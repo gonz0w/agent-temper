@@ -26,7 +26,7 @@ if this project keeps the rule in a selected module.
 
 | Before this action | Local route |
 | --- | --- |
-| Select, resume, or change work | [Work and verification](#work-and-verification) the selected tracker rules, and [tracker action authority](#agent-authority) |
+| Select, resume, or change work | [Work and verification](#work-and-verification), the selected tracker rules, and [tracker action authority](#agent-authority) |
 | Investigate, design, edit, or write documentation | [Technical constraints](#technical-constraints), applicable contracts, [work and verification](#work-and-verification), and [agent authority](#agent-authority) |
 | Run checks, review, or integrate | [Work and verification](#work-and-verification) and [agent authority](#agent-authority) |
 | Release, operate, or clean up | [Agent authority](#agent-authority), applicable procedures and [technical constraints](#technical-constraints) |

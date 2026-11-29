@@ -10,6 +10,24 @@ real project. Multiplayer, account services, cloud saves and public telemetry ar
 outside this first increment. Product contracts cover puzzle progression,
 controller/keyboard input, accessible menus and versioned local saves.
 
+## Start here
+
+Read the current item in the local tracker and the
+[method entry section](../../METHOD.md#start-here). The fictional game owner
+decides scope and changes to authority. Current active exceptions: none. The
+[module selection](policy.toml) records required dependencies. Use these routes
+with the portable method for the next action.
+
+| Action | Local rules |
+| --- | --- |
+| Select or resume work | [Work and decisions](#work-and-decisions) |
+| Decide where to run a check | [Execution](policy/execution.md#exec-01) |
+| Change behavior or verify it | [Verification](policy/verification.md) and the applicable [execution rules](policy/execution.md) |
+| Review, integrate, or publish | [Integration and delivery](policy/integration.md) and its applicable [verification](policy/verification.md) and [execution](policy/execution.md) requirements |
+
+Read the applicable prerequisite sections before the action. If a required
+executor is unavailable, record the block and follow the published policy.
+
 ## Selected policy
 
 The project adopts the [portable method](../../METHOD.md) at illustrative revision
@@ -27,8 +45,8 @@ not whether the fictional permission is real or the game works.
 These local module bytes are bound by the containing project revision. They have
 no external policy dependency. Rule IDs identify obligations; wording lives in
 its module. The game owner approves module selection/replacement and authority
-changes through a reviewed decision. Current active exceptions: none. Historical
-records do not grant current permission. Conflicts stop dependent work.
+changes through a reviewed decision. Historical records do not grant current
+permission. Conflicts stop dependent work.
 
 ## Work and decisions
 

@@ -41,7 +41,8 @@ to a usable result, including necessary failure handling.
 ## Context and dependencies
 
 - Start here: {{RELEVANT_SOURCE_PATHS_SYMBOLS_AND_CHECK_COMMAND_REFERENCES}}
-- Governing contracts: {{CURRENT_DOCUMENT_OR_DECISION_REFERENCES}}
+- Governing contracts and step-specific policy: {{CURRENT_RULE_PATHS_SECTIONS_AND_DECISIONS}}
+- Context to recheck on resumption or reassignment: {{RELEVANT_SOURCE_POLICY_AND_EVIDENCE_IDENTITIES}}
 - Prerequisites: {{ACTUAL_BLOCKING_WORK_ITEMS_OR_NONE}}
 - Capability milestone: {{MILESTONE_OR_NOT_APPLICABLE}}
 - Ownership and priority: {{TRACKER_FIELDS_OR_RECORDED_VALUES}}

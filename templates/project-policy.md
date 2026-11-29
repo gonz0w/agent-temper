@@ -4,7 +4,7 @@ This file records settled project decisions. Replace every placeholder during
 onboarding. An unanswered required decision blocks dependent work. Do not infer
 permission from a blank field.
 
-## Adoption and authority
+## Start here
 
 | Decision | Recorded answer |
 | --- | --- |
@@ -16,6 +16,20 @@ permission from a blank field.
 | Local extensions and label/default mappings | {{CANONICAL_PATHS_AND_MAPPINGS_OR_NONE}} |
 | Product and architecture references | {{CONTRACT_DOCUMENT_PATHS}} |
 | Policy change procedure | {{WHO_APPROVES_AND_HOW_DECISIONS_ARE_RECORDED}} |
+| Sole live work tracker | {{TRACKER_AND_LOCATION}} |
+| Current exceptions | [Exceptions and changes](#exceptions-and-changes) |
+
+Start with the current work item and discussion. Use the
+[method reading paths]({{FRAMEWORK_PATH}}/docs/reference/workflow.md#find-the-guidance-for-your-next-step)
+and the local routes below. Replace each route with the exact path and section
+if this project keeps the rule in a selected module.
+
+| Before this action | Local route |
+| --- | --- |
+| Select, resume, or change work | [Work and verification](#work-and-verification), the selected tracker rules, and [tracker action authority](#agent-authority) |
+| Investigate, design, edit, or write documentation | [Technical constraints](#technical-constraints), applicable contracts, [work and verification](#work-and-verification), and [agent authority](#agent-authority) |
+| Run checks, review, or integrate | [Work and verification](#work-and-verification) and [agent authority](#agent-authority) |
+| Release, operate, or clean up | [Agent authority](#agent-authority), applicable procedures and [technical constraints](#technical-constraints) |
 
 Apply the pinned method and explicitly selected profiles together with this policy.
 A copied profile is not selected merely because its file exists. Record extension
@@ -29,8 +43,8 @@ departing from an adopted requirement; never invent an undocumented override.
 Keep small rules inline. For larger concerns, link selected modules from the
 answer tables above; do not maintain a second selection list here. Each module
 owns its rule text and records scope, source identity, owner, dependencies,
-compatibility and change authority. Use the [extension template](extension.md)
-when it helps. Retained module references must work offline.
+compatibility and change authority. Record its action trigger and required
+prerequisite sections. Keep required local module references usable offline.
 
 State requirements, defaults and delegated choices explicitly. Give referenced
 rules stable IDs. Record approved supersession by ID/source and scope; file order
@@ -38,10 +52,10 @@ or a newer module never silently overrides a requirement. Label historical
 exceptions and list only currently active allowances below. A tool can report
 structure; a reviewer still checks meaning, authority and conflicts.
 
-Use the [composition guide](../docs/how-to/compose-policy.md) for examples. The
-[verification policy](verification-policy.md) and
-[method-maintenance policy](method-maintenance.md) are optional starting points;
-copying them does not select a process or change permissions.
+Use the
+[composition reference]({{FRAMEWORK_PATH}}/docs/reference/extensions.md#route-selected-rules-by-action)
+for selected modules and reading applicability. Adopt any additional policy
+templates through the recorded change process.
 
 ## Technical constraints
 
@@ -58,7 +72,6 @@ copying them does not select a process or change permissions.
 
 | Decision | Recorded answer |
 | --- | --- |
-| Sole live work tracker | {{TRACKER_AND_LOCATION}} |
 | Priority, readiness, ownership, and dependency rules | {{RULES_OR_PROFILE_REFERENCE}} |
 | Milestone prioritization and discovery disposition authority | {{AUTHORIZED_DECISION_MAKER_AND_REPLANNING_OR_EMERGENCY_RULES}} |
 | Delivery batches and work-in-progress control | {{BATCH_BOUNDARIES_LEAD_AND_WIP_LIMIT_OR_JUSTIFIED_WORKFLOW_DEFAULT}} |

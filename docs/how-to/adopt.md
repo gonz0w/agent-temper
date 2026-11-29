@@ -52,6 +52,21 @@ For optional Codex model routing, use [Configure Codex](configure-codex.md) alon
 this procedure. It adds local role configuration and runtime checks after the
 bundle and entry points below; copying the profile alone does not activate routing.
 
+For optional interface guidance, use the [UI and UX profile](../../extensions/ui-ux.md).
+It is distributed separately from the core bundle. Existing adopters can add it
+through the same selection and review process.
+
+1. Select a reviewed Temper revision containing the profile. Retain the profile
+   and its license outside `.agent-temper/` at a path approved by the project.
+   Record the upstream revision, source path, and SHA-256 for the retained files
+   in the project's existing extension record.
+2. Link the retained profile from the applicable action in project policy. State
+   which surfaces it covers and how it applies alongside the design system and
+   existing review and verification rules.
+3. Compare the retained files with the reviewed immutable source. Walk one
+   affected issue through the policy link to its acceptance, rendered evidence,
+   and separate review. Use the existing adoption work item to record the result.
+
 Keep the distinction between an unresolved decision and a decision that
 delegates routine choices to agents. Once accepted, these answers persist
 across agents and sessions. An upstream update does not change them.

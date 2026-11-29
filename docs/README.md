@@ -43,6 +43,7 @@ the shared rules and [the project policy](../PROJECT.md) for this repository's c
 - [GitHub profile](../profiles/github.md): concrete tracker and review behavior.
 - [Strict test-first profile](../profiles/strict-test-first.md): optional stronger verification.
 - [Codex profile](../profiles/codex.md): optional model routing, handoffs, and escalation.
+- [UI and UX profile](../extensions/ui-ux.md): optional guidance for designing and reviewing interfaces.
 - [Templates](../templates/README.md): starting points for project artifacts.
 - [Repository checks](../tools/README.md): supported syntax and validation limits.
 

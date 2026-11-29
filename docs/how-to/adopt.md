@@ -155,10 +155,12 @@ git -C "$AGENT_TEMPER_SOURCE" show \
 SH
 ```
 
-Replace all template placeholders. Make the agent entry point link to
-`.agent-temper/METHOD.md`, the selected profile, and `PROJECT.md`. Add a short
-README link so people can find the policy. Retain only the templates the project
-actually uses; they are local project content after adaptation.
+Replace all template placeholders. Link the method entry section, project
+startup section, selected tracker rules, and adoption record from the agent
+entry point. In project policy, route each work step to the exact local rule
+and applicable exceptions. Record selected dependencies without requiring
+unrelated policy modules at startup. Add a short README link to project policy.
+Retain only the templates the project actually uses.
 
 Keep project extensions outside `.agent-temper/`. An exception must name the
 upstream rule, the replacement, its scope, reason, approving authority, and any
@@ -173,13 +175,13 @@ From `.agent-temper`, run `shasum -a 256 -c SHA256SUMS`, or
 report `OK`. Review the file list too: a checksum check alone does not detect an
 extra file. Confirm that no unexpected policy was added inside the bundle.
 
-Follow the local agent entry point with network access unavailable. Confirm
-that the method, selected profile, and project policy can be read and their
-internal links work. Then select a sample ready work item and identify its
-acceptance, required checks, review, and integration authority under the combined
-method, selected profiles, and local rules. Confirm that state mappings preserve
-the intended meanings and no competing instructions remain. Do not claim a live
-remote tracker is available offline.
+Follow the local agent entry point with network access unavailable. Check the
+startup and action links, including local selected prerequisites and active
+exceptions. Use a locally available sample work item to walk from acceptance
+through checks, review, and integration authority. Include a fresh handoff or
+resumption and a case with missing or conflicting guidance. Confirm that state
+mappings preserve their meanings and every required rule is reachable before
+the governed action. Check live tracker access separately when needed.
 
 Record the revision, manifest review, checks, resolved decisions, and any
 limitations in the adoption work item. Integrate using the project's approved

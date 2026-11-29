@@ -47,10 +47,14 @@ replace local gates or verify runtime routing.
    bundle update does not install roles or change the active chat's model.
    Check the actual agent entry point and work/review templates too: retained
    guidance is ineffective if active instructions still select competing rules.
-   Link the canonical workflow rather than copy its full text into every file.
+   For a startup-guidance update, replace blanket all-module reading only through
+   the project's approved policy process. Route each step to its applicable
+   checks, approvals, selected prerequisites, and active exceptions. Keep
+   historical decisions available through links.
 6. **Verify the result.** Check the manifest and inventory, follow internal links
    offline, and walk a representative ready work item through the revised
-   rules. Run any local checks affected by the change. Record actual results
+   rules as a fresh or resumed agent. Check that action triggers still reach
+   every applicable local rule. Run any local checks affected by the change. Record actual results
    and unresolved limitations in the update work item.
 7. **Review and integrate.** Use the project's recorded authority. Record the
    effective revision and any transition rule for already active work. Close

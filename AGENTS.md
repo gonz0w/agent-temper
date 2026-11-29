@@ -1,7 +1,9 @@
 # Agent Temper contributor instructions
 
-Read [PROJECT.md](PROJECT.md), [METHOD.md](METHOD.md), and the selected GitHub issue
-with its comments before editing. This repository owns the portable method and
+Start with [project policy](PROJECT.md#start-here), the
+[method entry section](METHOD.md#start-here), and the selected GitHub issue with
+its comments. Use the [reading paths](docs/reference/workflow.md#find-the-guidance-for-your-next-step)
+before the affected action. This repository owns the portable method and
 adoption kit. Other repositories are outside the current task unless the owner
 explicitly authorizes their adoption work.
 
@@ -13,8 +15,9 @@ explicitly authorizes their adoption work.
   work for milestone prioritization. Use coherent development checkpoints and
   focused checks; run required delivery gates on the assembled batch. Follow the
   workflow's attempt and stopping rules.
-- Use the [workflow](docs/reference/workflow.md) and [GitHub profile](profiles/github.md).
-  Missing or conflicting required policy stops affected work for owner Q&A.
+- Use the [GitHub profile](profiles/github.md) for tracker actions and the
+  applicable workflow sections for delivery. Missing or conflicting required
+  policy stops affected work for owner Q&A.
   Recorded decisions persist; routine choices are delegated by PROJECT.md.
 - Keep the method tool-neutral and the Markdown readable for people. Write original
   STE-informed instructions without claiming ASD-STE100 compliance. Follow the

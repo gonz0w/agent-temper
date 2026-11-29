@@ -3,6 +3,28 @@
 This file records the decisions for **this repository**. It is not a mandatory
 technology or permission policy for projects that adopt Agent Temper.
 
+## Start here
+
+This repository maintains the portable method and adoption kit. The owner,
+`gonz0w`, decides milestone scope and policy changes. GitHub Issues own live work.
+Start with the selected issue and its discussion. For tracker work use the
+[GitHub profile](profiles/github.md). Use the
+[method reading paths](docs/reference/workflow.md#find-the-guidance-for-your-next-step)
+and these local rules before the affected action.
+
+| Action | Local policy |
+| --- | --- |
+| Select, resume, investigate, or expand work | [Work selection](#work-selection) and [delegation and decision boundaries](#delegation-and-decision-boundaries) |
+| Edit, run checks, review, or integrate | [Quality and support](#quality-and-support), [recorded decisions](#recorded-decisions), and [decision boundaries](#delegation-and-decision-boundaries) |
+| Publish, deploy, change access, or spend | [Decision boundaries](#delegation-and-decision-boundaries) and [recorded decisions](#recorded-decisions) |
+| Generate, retain, or remove artifacts | [Artifact retention](#artifact-retention) |
+| Write public material or maintain repository policy | [Public information and maintenance](#public-information-and-maintenance) |
+| Work on the advisory example or selected Codex routing | [Offline example](#optional-offline-examples) and [Codex advisory backend](#optional-codex-advisory-backend) |
+
+Use only authority applicable to the selected issue and action. Check any active
+exception in the governing local policy and its linked decision before relying
+on it. Treat superseded decisions and consumed trial allowances as history.
+
 ## Purpose and scope
 
 Provide a small portable method and adoption kit for agents developing software

@@ -37,9 +37,15 @@ precedence applies. Missing dependencies or conflicting obligations stop depende
 work for the required decision. Keep active exceptions separate from linked
 historical decisions. Check date and event expiry before using an allowance.
 
-Walk one ready work item from selection through acceptance, review and delivery.
-A new agent should find the applicable rules and authority from PROJECT without
-reconstructing a conversation or searching expired approvals.
+In PROJECT, identify the small startup section and link exact rules by action.
+Apply the [reading applicability rules](../reference/extensions.md#route-selected-rules-by-action)
+to module dependencies and active exceptions. Keep the action route beside
+each selection or link the canonical route from that selection.
+
+Walk a ready work item from selection through checks, review, and delivery.
+Have a fresh reader locate the applicable rules and authority from the entry
+point, including a prerequisite and a missing or conflicting decision. Repeat
+the walk after a source or authority change and check which evidence expires.
 
 An optional [selection checker](check-policy.md) can inspect declared references,
 dependencies, conflicts and date expiry. Its report is a derived view, never an

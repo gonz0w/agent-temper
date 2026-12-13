@@ -132,6 +132,23 @@ or claim a healthy installed release from source evidence.
 **Check:** Completion follows the previously recorded boundary. If native execution
 were an integration requirement, the same source-only result would remain blocked.
 
+### Check what the next issue costs
+
+For a fictional [workflow comparison](../reference/verification.md#compare-agent-workflows),
+give each approach its own completed export and the same follow-up issue.
+The issue replaces the generic destination error with a message that names
+the destination. Update that expectation. Keep the check that an existing
+file survives a failed export. A writer that truncates the file and then
+names it in the error passes the new message check but fails the earlier promise.
+Include the repair in the cost of the sequence.
+
+At milestone review, use existing findings and corrections to identify repeated
+work. Changing the message twice to meet two different requirements needs no
+cleanup. If each change required repairing a second copy of the same error rule,
+link those repairs in a finding for prioritization. Do not expand the delivered
+batch. A defect that breaks current acceptance still needs a disposition under
+the [workflow](../reference/workflow.md#coordinate-work-and-findings).
+
 ## 6. Apply the same method with another work system
 
 A native factory can use objective and change IDs, immutable candidate compositions,

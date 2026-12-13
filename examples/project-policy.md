@@ -4,7 +4,7 @@ This fictional example illustrates a completed policy for a small inventory CLI.
 Names, commands, permissions, and the revision below are illustrative. They are
 not evidence of an existing project, release, approval, or successful execution.
 
-## Adoption and purpose
+## Start here
 
 Quay prints local inventory reports for small workshop operators. It does not
 manage accounts, synchronize services, or make purchasing decisions.
@@ -21,10 +21,18 @@ architecture is `docs/explanation/design.md`. No adopted-rule exceptions apply.
 Missing or conflicting required policy stops dependent work until the owner
 answers. Settled decisions remain effective until explicitly revised.
 
+Select work and find checks under [work and verification](#work-and-verification-decisions).
+Before editing, check [technical decisions](#technical-and-documentation-decisions)
+and [agent authority](#agent-authority). For output, follow [artifact retention](#artifact-retention).
+For review and integration, use the checks and authority together.
+
 ## Technical and documentation decisions
 
 - Python 3.12 is the only implementation language. Its standard library is the
   dependency baseline. Packaging configuration uses TOML.
+- Follow the source checker and the existing `show` command in `quay/cli.py`
+  with its tests in `tests/test_show.py`. Commands return an exit status.
+  Only the CLI writes diagnostics. See the [report example](work-item.md#find-the-change).
 - Linux and macOS are supported. Windows support is outside the current scope.
 - Agents may organize internal functions within the existing CLI design. Adding
   a runtime dependency, language, network access, or persistent service needs

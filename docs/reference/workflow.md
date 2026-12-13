@@ -326,6 +326,11 @@ An unintegrated or abandoned change leaves unfinished work open. Reconcile linke
 dependencies and parent outcomes; a merged component cannot establish untested
 system acceptance.
 
+At milestone review, look for recurring repairs in existing issues and reviews.
+Distinguish repeated work caused by a design choice from changes in requirements.
+If a pattern warrants action, link the evidence and its cost for prioritization.
+Keep current acceptance defects in scope. No separate audit is needed.
+
 ## Release and operate
 
 Use the project's explicit release and deployment authority. Identify the source

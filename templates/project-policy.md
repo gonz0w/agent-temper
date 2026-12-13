@@ -61,7 +61,7 @@ templates through the recorded change process.
 
 | Decision | Recorded answer |
 | --- | --- |
-| Implementation languages and toolchains | {{LANGUAGES_VERSIONS_AND_VERSION_SOURCE}} |
+| Implementation languages, toolchains and coding conventions | {{LANGUAGES_VERSIONS_AND_VERSION_SOURCE}} |
 | Supported platforms and compatibility | {{PLATFORMS_AND_SUPPORT_BOUNDARIES}} |
 | Dependency and new-language approval | {{DEPENDENCY_AND_STACK_POLICY}} |
 | Architecture, security, privacy, and resource limits | {{LIMITS_AND_CANONICAL_REFERENCES}} |
@@ -83,6 +83,11 @@ templates through the recorded change process.
 | Investigation, verification and retry limits | {{STANDING_ATTEMPT_LIMITS_OR_WORK_ITEM_DECISION_RULE_AND_REPLAN_AUTHORITY}} |
 | Documentation structure and writing style | {{DOCUMENTATION_POLICY}} |
 | Definition of completion | {{ACCEPTANCE_REVIEW_AND_DELIVERY_CONDITIONS}} |
+
+Link the project's existing formatter, lint rules and a representative
+implementation with its tests. Record only conventions that need explanation,
+such as error handling, resource ownership or permitted dependencies between
+components. For a new project, state the initial convention until an example exists.
 
 Document executable local commands for setup, focused verification, formatting,
 linting, static analysis, tests, build, and documentation validation where they

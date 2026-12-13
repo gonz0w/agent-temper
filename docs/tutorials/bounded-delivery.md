@@ -55,6 +55,11 @@ did not need a new issue or repeated owner permission.
 
 ## 3. Bound verification and handle failure
 
+Suppose L-12 points to an old error formatter. Its test shows the right message,
+but the existing file is empty. Follow the export call to the writer that opens
+the destination. Leave that finding and the failing preservation case in L-12.
+The next worker can confirm the call path and check who else uses the writer.
+
 The work item references the project's check map. The planned attempt uses the
 focused export/preservation regressions, documentation checks, required assembled
 source checks and a separate reviewer. A routine check runs once, then the lead
@@ -67,11 +72,13 @@ Do not run an assembled suite or request a review after each file or issue. At t
 completed source batch, run the applicable delivery gates and final review. A new
 data-loss risk or a stricter project rule can require an earlier check.
 
-Suppose a focused test exposes the truncation defect. The lead repairs it and
-reruns affected checks within delegated authority. Suppose instead the required
-executor is unavailable. The lead records that block and continues only independent
-authorized work. Repeated unexplained failure ends the attempt with a checkpoint;
-it does not authorize endless retries, a new harness or weaker assertions.
+Suppose the repair preserves the destination but also changes the documented
+error text. Correct that unintended change and rerun the affected checks within
+delegated authority. Once preservation and the original message are verified,
+continue to the remaining batch gates without another formatter search.
+If the required executor is unavailable, the lead records that block and continues
+only independent authorized work. Repeated unexplained failure ends the attempt
+with a checkpoint. It does not authorize retries, a new harness or weaker assertions.
 
 A newly identified data-loss path can require broader relevant checks. The lead
 records the coverage gap and revised effort under project authority before relying

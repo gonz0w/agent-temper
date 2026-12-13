@@ -105,6 +105,12 @@ check can be one run followed by inspection of any failure; it needs no separate
 plan or arbitrary universal time allowance. A larger campaign needs a finite
 budget appropriate to the project and its execution authority.
 
+Before repeating an optional search, read or test, ask what new result could
+change the next action. A corrected fixture can justify a rerun. A second search
+through the same files for the same name will not find a renamed operation.
+Follow a caller instead, or checkpoint the unanswered question if the limit is
+reached. Always perform required checks at their specified boundaries.
+
 Use these outcomes:
 
 | Outcome | Next action |

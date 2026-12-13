@@ -46,6 +46,25 @@ milestone, whose exit condition is a documented, verified local report command.
 There are no blocking issues. The issue has `status:ready` and `priority:normal`;
 the implementing agent claims ownership before work starts.
 
+### Find the change
+
+Start with the [local conventions](project-policy.md#technical-and-documentation-decisions).
+Follow `quay/cli.py` from argument handling to the inventory reader in
+`quay/inventory.py`. The existing `show` command also calls that reader.
+Reuse its validation if the contracts agree. Keep report ordering in the
+report command so it cannot change the order seen by other callers.
+
+Trace two rows through the proposed command. If the second row is invalid,
+the first must never reach standard output. Exercise that case in
+`tests/test_report.py`. If the shared reader changes, check `show` too.
+Use the [project commands](project-policy.md#work-and-verification-decisions)
+and the [verification walkthrough](verification-cadence.md) for the full route.
+
+On handoff, check what the previous evidence covers. A note saying “report
+tests passed” without a source or retrievable result leaves a gap. Find the
+original run and compare its inputs, or refresh the affected check. The
+current candidate still needs the project's required CI and review.
+
 ## Required evidence and completion
 
 Record the failing new CLI regressions before implementation, their failure

@@ -29,6 +29,25 @@ and checksums in its own system.
 
 ## 1. Resolve project decisions
 
+### Choose how much to write
+
+Start with existing decisions. Link each one from the action it governs.
+The following arrangements are examples. All require a reviewed pin, clear
+authority, applicable checks and a usable route through the local rules.
+
+| Project | Where the answers can live |
+| --- | --- |
+| Small | Keep the tracker, constraints, check commands and permissions in a short project policy. See the [fictional CLI](../../examples/project-policy.md). |
+| Standard | Link existing contribution, design and delivery rules. Add a [short map](../../templates/repository-map.md) only where the route from a feature to its checks is hard to find. |
+| Complex | Link separate rules where components have different owners, executors or risks. Show which prerequisites apply to each action, as in the [fictional game](../../examples/windows-game/PROJECT.md#start-here). |
+
+Try one ready item. Can a new agent find the owning code, a working example,
+its focused check and the required delivery gates? If the project already
+answers a question, keep its answer in one place. If merge authority is missing,
+resolve it before merging. Continue any independently authorized work.
+
+### Fill the gaps
+
 Work through the [onboarding questions](../../templates/onboarding.md) with the
 authorized decision maker. Existing clear, approved policy can supply answers.
 Ask about missing or contradictory decisions before work depends on them.
@@ -148,7 +167,9 @@ use [Update Agent Temper](update.md).
 
 ## 3. Add local entry points
 
-Use the templates from the same selected revision. Copy
+Use the templates from the same selected revision as prompts. A short policy
+can combine related answers under the applicable action headings. Keep the
+startup section and verify all links after combining sections. Copy
 `templates/project-policy.md` to `PROJECT.md` and `templates/AGENTS.md` to
 `AGENTS.md` only when those destination files do not exist. For existing files,
 edit their content through the approved transition instead of overwriting them.

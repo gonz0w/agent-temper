@@ -1,8 +1,8 @@
 # Project onboarding questions
 
-Use this guide to fill `project-policy.md`. Read existing project documentation
-first. Present known answers with their sources and ask about gaps or conflicts.
-Do not maintain a second copy of the settled answers here.
+Use these questions to check coverage while you [choose how much to write](../docs/how-to/adopt.md#choose-how-much-to-write).
+Start with approved project documents and configuration. Link settled decisions
+in project policy. Ask only about gaps or conflicts.
 
 Ask short batches of related questions. Distinguish required policy decisions
 from routine choices the owner wants agents to make. Proceed with independent
@@ -30,6 +30,8 @@ work while a required answer is pending; do not proceed with dependent work.
 ## Technology and verification
 
 - Which languages, toolchains, platforms, and compatibility promises are required?
+- Which tools enforce coding conventions? Where is a representative change
+  with its tests, and which local rules still need explanation?
 - What may agents decide about dependencies or architecture? What needs approval?
 - What are the local setup and check commands? Which checks does CI run?
 - Which passive source checks are permitted on which hosts? Does a standing

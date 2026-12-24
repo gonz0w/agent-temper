@@ -138,15 +138,15 @@ Check affected callers, older inputs and compatibility promises. Consider what
 can happen if the operation fails partway, repeats or overlaps another operation.
 Make errors visible to callers and preserve recoverable state. Bound retries,
 waits and input-driven work. Define what happens at the limit. A long-running
-service can bound each request and support shutdown.
+service can bound each request and support shutdown. Resolve the main uncertainty
+with one working path before extending the design. Record the choice in the issue
+unless future changes need a lasting contract.
 
 Before adding a dependency or a second implementation of a decision, check
 who owns it and which callers may depend on that owner. For example, a
 fictional report service owns export eligibility. A new preview should ask
 the service for the decision. Check the dependency with an existing import
-rule or trace the call in review. If the contract cannot serve both callers,
-resolve the main uncertainty with one working path. Record the choice in the
-issue unless future changes need a lasting contract.
+rule or trace the call in review.
 
 For a complex repair, use the issue's acceptance to name the change, the behavior
 to preserve and the check that distinguishes them. At the checkpoint, compare the

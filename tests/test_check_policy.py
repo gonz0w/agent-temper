@@ -299,6 +299,10 @@ check = "lint"
                 self.assertTrue(self.codes(self.run_check(1)) & {'invalid_exception', 'unknown_exception_module', 'duplicate_id'})
 
     def test_malformed_toml_huge_integer_and_invalid_utf8(self):
+        self.manifest.write_text(MAPPED + 'broken[')
+        error = self.run_check(1)['errors'][0]
+        self.assertEqual(error['code'], 'invalid_manifest')
+        self.assertIn('1 or 2', error['message'])
         for data in (b'broken[', b'\xff', b'schema_version=' + b'7' * 5000):
             self.manifest.write_bytes(data)
             self.assertIn('invalid_manifest', self.codes(self.run_check(1)))

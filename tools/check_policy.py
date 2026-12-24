@@ -23,7 +23,7 @@ MESSAGES = {
     'unreadable_input': 'Check input availability and read permissions under project policy.',
     'input_too_large': 'Input exceeds the documented byte limit.',
     'invalid_reference': 'Referenced policy documents must be UTF-8 text.',
-    'invalid_manifest': 'Check TOML, schema_version=1, allowed fields and bounded module/exception arrays.',
+    'invalid_manifest': 'Check TOML, schema_version (1 or 2), allowed fields and collection sizes.',
     'invalid_rule_map': 'Check schema 2 fields, unique check IDs and the nonempty bounded rule array.',
     'invalid_rule': 'Check the rule ID, module, enforcement and applicable check ID.',
     'unknown_rule_module': 'Select the module that owns this rule.',

@@ -34,6 +34,7 @@ location; it needs no sibling module. The arguments are:
 | `--root` | Explicit physical project directory, absolute or relative to the caller. |
 | `--manifest` | Project-relative `.toml` path; no absolute path or fragments. |
 | `--as-of` | Explicit valid ISO calendar date `YYYY-MM-DD` used for comparison. The checker reads no clock and assumes no timezone. Use the project's agreed date convention and record it with the evidence. |
+| `--expect-rule MODULE/RULE=LEVEL[:CHECK]` | Optional. Require an exact mapping from an independent source. Repeat for up to 64 distinct rule IDs. |
 
 From the Temper checkout root, this command exercises the fictional Windows-game
 selection files with a supplied comparison date:
@@ -86,6 +87,34 @@ Keep historical exceptions outside the declared active list and retain their
 labeled records. Do not invent a date or approval to obtain a successful check.
 Unknown fields, invalid types, repeated list IDs and oversized collections fail.
 
+## Compare selected rules during adoption
+
+Keep schema 1 for module selection alone. Choose integer `schema_version = 2`
+to add a top-level `checks` list of up to 64 unique check IDs and 1 to 64
+`[[rules]]` entries. Use the module ID format for rule and check IDs. Each
+rule needs a unique `id` across modules, the selected `module` ID and one
+`enforcement` value. Keep IDs stable when you edit the prose.
+
+| Value | Project decision | `check` field |
+| --- | --- | --- |
+| `guidance` | Give the contributor advice. | Omit |
+| `review` | Ask a reviewer to assess the rule. | Omit |
+| `automated` | Run a check and report its result. | Require a listed ID |
+| `blocking` | Require a passing check before integration. | Require a listed ID |
+
+Use `checks = []` if no rule needs a check. Store no commands here.
+The [fictional worker](../../examples/bounded-worker/README.md) shows both
+the declaration and the separate local check.
+
+Obtain the expected mappings from approved policy outside the proposed change.
+For example, supply `--expect-rule verification/limits=blocking:budget` or
+`--expect-rule verification/design=review`. Withhold acceptance if the
+expectation or its source is unavailable. A missing expected rule fails even
+if the project reverts to schema 1. A different module, level or check also
+fails. Review intentional changes with the policy owner. Extra rules receive
+structural checks only. Without expectations, the tool cannot detect removal
+of an otherwise optional rule.
+
 ## Report and exit contracts
 
 The report is deterministic for unchanged inputs and the same as-of date:
@@ -93,6 +122,10 @@ The report is deterministic for unchanged inputs and the same as-of date:
 - `schema_version` and `as_of` identify this report and supplied comparison date.
 - `modules` lists validated IDs, paths, owner identifiers and sorted relationships.
 - `exceptions` lists validated IDs, paths, module IDs, date and event status.
+- After structural manifest validation, schema 2 or supplied expectations
+  produce report version 2. It adds `checks`, `rules`, the expected rule IDs
+  in `expected_rules` and `enforcement_verified: false`. Earlier input failures
+  can return a version 1 error report. Always check the exit status.
 - `errors` contains fixed messages/codes and safe collection/index or valid-ID
   locations, sorted by location and code. No document/event excerpts or absolute
   input paths are printed. Invalid arbitrary field names/values are withheld.

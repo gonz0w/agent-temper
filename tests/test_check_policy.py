@@ -25,6 +25,15 @@ owner = "fictional-owner"
 requires = ["execution"]
 conflicts = ["unselected-experimental"]
 '''
+RULE = '''
+[[rules]]
+id = "limits"
+module = "verification"
+enforcement = "blocking"
+check = "budget"
+'''
+MAPPED = MANIFEST.replace('schema_version = 1', 'schema_version = 2\nchecks = ["lint", "budget"]') + RULE
+REQUIRED = 'verification/limits=blocking:budget'
 EXCEPTION = '''
 [[exceptions]]
 id = "temporary-source"
@@ -47,10 +56,12 @@ class PolicySelection(unittest.TestCase):
         self.manifest = self.project / 'policy.toml'
         self.manifest.write_text(MANIFEST)
 
-    def run_check(self, expected=0, manifest='policy.toml', as_of='2029-01-01', script=SCRIPT):
+    def run_check(self, expected=0, manifest='policy.toml', as_of='2029-01-01', script=SCRIPT,
+                  expect=()):
         result = subprocess.run(
             [sys.executable, '-B', str(script), '--root', str(self.project),
-             '--manifest', manifest, '--as-of', as_of],
+             '--manifest', manifest, '--as-of', as_of,
+             *(arg for rule in expect for arg in ('--expect-rule', rule))],
             cwd=self.root, capture_output=True, text=True, check=False, timeout=10)
         self.assertEqual(result.returncode, expected, result.stdout + result.stderr)
         self.assertEqual(result.stderr, '')
@@ -64,6 +75,106 @@ class PolicySelection(unittest.TestCase):
 
     def codes(self, report):
         return {item['code'] for item in report['errors']}
+
+    def test_optional_rule_map(self):
+        self.assertNotIn('rules', self.run_check())
+        self.manifest.write_text(MAPPED + '''
+[[rules]]
+id = "design"
+module = "execution"
+enforcement = "review"
+[[rules]]
+id = "clarity"
+module = "execution"
+enforcement = "guidance"
+[[rules]]
+id = "style"
+module = "verification"
+enforcement = "automated"
+check = "lint"
+''')
+        copied = self.root / 'checker.py'
+        shutil.copyfile(SCRIPT, copied)
+        report = self.run_check(script=copied, expect=(REQUIRED, 'execution/design=review'))
+        self.assertEqual(report['schema_version'], 2)
+        self.assertEqual(report['enforcement_verified'], False)
+        self.assertEqual([r['id'] for r in report['rules']], ['clarity', 'design', 'limits', 'style'])
+        self.assertEqual(report['checks'], ['budget', 'lint'])
+        self.assertEqual(report, self.run_check(expect=('execution/design=review', REQUIRED)))
+        self.assertEqual(report['expected_rules'], ['design', 'limits'])
+
+    def test_fictional_gate_checks_artifact_independently(self):
+        fixture = SCRIPT.parents[1] / 'examples' / 'bounded-worker'
+        shutil.copytree(fixture, self.project, dirs_exist_ok=True)
+        config = self.project / 'worker.toml'
+        command = [sys.executable, '-B', str(self.project / 'verify.py')]
+        for value, expected in ((config.read_text(), 0), ('attempts = 0', 1),
+                                ('attempts = true', 1), ('attempts = 4', 1),
+                                ('attempts = 3', 0), ('bad toml', 2), (None, 2)):
+            with self.subTest(value=value):
+                if value is None:
+                    config.unlink()
+                else:
+                    config.write_text(value)
+                self.assertFalse(self.run_check(expect=(REQUIRED,))['enforcement_verified'])
+                result = subprocess.run(command, cwd=self.root, capture_output=True,
+                                        text=True, timeout=10)
+                self.assertEqual(result.returncode, expected)
+                self.assertIn(('PASS', 'FAIL', 'UNAVAILABLE')[expected], result.stdout)
+                self.assertEqual(result.stderr, '')
+
+    def test_manual_only_and_no_expectation(self):
+        self.manifest.write_text(MAPPED.replace('["lint", "budget"]', '[]')
+                                 .replace('"blocking"', '"review"').replace('check = "budget"', ''))
+        report = self.run_check()
+        self.assertEqual(report['expected_rules'], [])
+        self.assertEqual(report['checks'], [])
+        self.assertFalse(report['enforcement_verified'])
+        self.assertIn('changed_rule', self.codes(self.run_check(1, expect=(REQUIRED,))))
+
+    def test_invalid_mappings(self):
+        for text, code in (
+            (MAPPED.replace('module = "verification"', 'module = "other"'), 'unknown_rule_module'),
+            (MAPPED.replace('check = "budget"', 'check = "other"'), 'unknown_check'),
+            (MAPPED.replace('check = "budget"', ''), 'invalid_rule'),
+            (MAPPED.replace('"blocking"', '"review"'), 'invalid_rule'),
+            (MAPPED.replace('"blocking"', '[]'), 'invalid_rule'),
+            (MAPPED.replace('"blocking"', '"sometimes"'), 'invalid_rule'),
+            (MAPPED + 'command = "private prose"\n', 'invalid_rule'),
+            (MAPPED + RULE, 'duplicate_rule'),
+            (MAPPED + RULE * 64, 'invalid_rule_map'),
+            (MAPPED.replace('"lint"', '"budget"'), 'invalid_rule_map'),
+            (MAPPED.replace('schema_version = 2', 'schema_version = 1'), 'invalid_manifest'),
+            (MAPPED.replace(RULE, ''), 'invalid_rule_map'),
+        ):
+            with self.subTest(code=code, text=text):
+                self.manifest.write_text(text)
+                self.assertIn(code, self.codes(self.run_check(1)))
+
+    def test_independent_requirements_survive_opt_out_and_drift(self):
+        for text, code in (
+            (MANIFEST, 'missing_rule'),
+            (MAPPED.replace('"limits"', '"different"'), 'missing_rule'),
+            (MAPPED.replace('"blocking"', '"automated"'), 'changed_rule'),
+            (MAPPED.replace('check = "budget"', 'check = "lint"'), 'changed_rule'),
+            (MAPPED.replace('module = "verification"', 'module = "execution"'), 'changed_rule'),
+        ):
+            with self.subTest(code=code):
+                self.manifest.write_text(text)
+                self.assertIn(code, self.codes(self.run_check(1, expect=(REQUIRED,))))
+        self.manifest.write_text(MAPPED)
+        self.assertEqual(self.run_check(expect=(REQUIRED,))['errors'], [])
+
+    def test_invalid_expectations_are_usage_errors(self):
+        for args in [(REQUIRED, REQUIRED), ('no-module',), ('a/b=review:x',),
+                     ('a/b=blocking',), tuple(f'a/b{i}=guidance' for i in range(65))]:
+            result = subprocess.run(
+                [sys.executable, '-B', str(SCRIPT), '--root', str(self.project),
+                 '--manifest', 'policy.toml', '--as-of', '2030-01-01',
+                 *(x for rule in args for x in ('--expect-rule', rule))],
+                capture_output=True, timeout=10)
+            self.assertEqual(result.returncode, 2)
+            self.assertIn(b'--expect-rule', result.stderr)
 
     def test_valid_selection_and_unselected_conflict(self):
         report = self.run_check()

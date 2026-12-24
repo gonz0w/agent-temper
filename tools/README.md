@@ -25,7 +25,8 @@ no network, Git, subprocess or role execution and adds no integration authority.
 
 The standalone [policy-selection checker](../docs/how-to/check-policy.md) inspects
 an explicit optional manifest, local references, dependencies, declared conflicts
-and date expiry. It never interprets approvals/prose or executes checks. The
+and date expiry. It can also compare rule mappings with independent expectations.
+It never interprets approvals or prose and never executes checks. The
 verifier runs its synthetic tests; consumers need no manifest, policy runtime or
 additional package. The adoption auditor remains a separate integrity tool.
 

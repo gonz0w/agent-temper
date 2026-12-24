@@ -5,6 +5,11 @@ a trusted local source copy and inspect explicitly selected Codex roles. It uses
 Python 3.11+ and the standard library. It does not install, update, execute roles,
 invoke Git or subprocesses, access the network, or write to either input.
 
+Matching bytes alone cannot establish enforcement. If the project selected
+rule mappings, also [compare the expected rules](check-policy.md#compare-selected-rules-during-adoption).
+Check the actual local results and integration requirements separately.
+An upstream update changes none of these controls automatically.
+
 ## Prepare explicit inputs
 
 First follow the [adoption preflight](preflight-adoption.md) in the owning issue.

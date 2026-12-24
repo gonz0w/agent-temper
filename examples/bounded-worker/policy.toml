@@ -1,0 +1,13 @@
+schema_version = 2
+checks = ["budget"]
+
+[[modules]]
+id = "verification"
+path = "README.md"
+owner = "fictional-worker-team"
+
+[[rules]]
+id = "limits"
+module = "verification"
+enforcement = "blocking"
+check = "budget"

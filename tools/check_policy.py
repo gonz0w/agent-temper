@@ -23,10 +23,17 @@ MESSAGES = {
     'unreadable_input': 'Check input availability and read permissions under project policy.',
     'input_too_large': 'Input exceeds the documented byte limit.',
     'invalid_reference': 'Referenced policy documents must be UTF-8 text.',
-    'invalid_manifest': 'Check TOML, schema_version=1, allowed fields and bounded module/exception arrays.',
+    'invalid_manifest': 'Check TOML, schema_version (1 or 2), allowed fields and collection sizes.',
+    'invalid_rule_map': 'Check schema 2 fields, unique check IDs and the nonempty bounded rule array.',
+    'invalid_rule': 'Check the rule ID, module, enforcement and applicable check ID.',
+    'unknown_rule_module': 'Select the module that owns this rule.',
+    'unknown_check': 'Reference a declared check ID.',
+    'missing_rule': 'Restore the expected rule or review the change with the policy owner.',
+    'changed_rule': 'Compare the module, enforcement and check with the approved expectation.',
     'invalid_module': 'Use valid id/path/owner fields and unique bounded requires/conflicts ID lists.',
     'invalid_exception': 'Use valid id/path/modules and an ISO date or nonempty expiry-event description.',
     'duplicate_id': 'Each module ID and each exception ID must be unique within its own collection.',
+    'duplicate_rule': 'Use unique rule IDs across modules.',
     'missing_dependency': 'Select all declared required modules or correct the dependency.',
     'selected_conflict': 'Resolve the declared conflict through the authorized policy process.',
     'dependency_cycle': 'Resolve the selected module dependency cycle.',
@@ -46,6 +53,44 @@ def text_field(value):
 def id_list(value):
     return (isinstance(value, list) and len(value) <= MAX_ENTRIES
             and all(identifier(item) for item in value) and len(set(value)) == len(value))
+
+
+def valid_rule(rule):
+    if not isinstance(rule, dict) or not all(identifier(rule.get(k)) for k in ('module', 'id')):
+        return False
+    fields = {'module', 'id', 'enforcement'}
+    if rule.get('enforcement') in ('automated', 'blocking'):
+        return rule.keys() == fields | {'check'} and identifier(rule['check'])
+    return rule.get('enforcement') in ('guidance', 'review') and rule.keys() == fields
+
+
+def expected_rule(value):
+    owner, _, rest = value.partition('/')
+    name, _, binding = rest.partition('=')
+    level, separator, check = binding.partition(':')
+    rule = {'module': owner, 'id': name, 'enforcement': level}
+    if separator:
+        rule['check'] = check
+    if not valid_rule(rule):
+        raise argparse.ArgumentTypeError('use MODULE/RULE=LEVEL[:CHECK]')
+    return rule
+
+
+def valid_manifest(data):
+    version = data.get('schema_version')
+    if type(version) is not int or version not in (1, 2):
+        return False
+    allowed = {'schema_version', 'modules', 'exceptions'}
+    if version == 2:
+        allowed.update(('rules', 'checks'))
+        if not id_list(data.get('checks')) or not isinstance(data.get('rules'), list):
+            return False
+        if not 1 <= len(data['rules']) <= MAX_ENTRIES:
+            return False
+    return (data.keys() <= allowed and isinstance(data.get('modules'), list)
+            and len(data['modules']) <= MAX_ENTRIES
+            and isinstance(data.get('exceptions', []), list)
+            and len(data.get('exceptions', [])) <= MAX_ENTRIES)
 
 
 def calendar_date(value):
@@ -161,6 +206,29 @@ class Inspection:
             remaining = {name: needs - ready for name, needs in remaining.items() if name not in ready}
         return modules
 
+    def rules(self, entries, modules, checks, expected):
+        observed = {}
+        for index, rule in enumerate(entries):
+            if not valid_rule(rule):
+                self.error('invalid_rule', f'rules[{index}]')
+                continue
+            name = rule['id']
+            if name in observed:
+                self.error('duplicate_rule', f'rules/{name}')
+                continue
+            if rule['module'] not in modules:
+                self.error('unknown_rule_module', f'rules/{name}')
+            if 'check' in rule and rule['check'] not in checks:
+                self.error('unknown_check', f'rules/{name}')
+            observed[name] = rule
+        for rule in expected:
+            name = rule['id']
+            if name not in observed:
+                self.error('missing_rule', f'rules/{name}')
+            elif observed[name] != rule:
+                self.error('changed_rule', f'rules/{name}')
+        return [observed[key] for key in sorted(observed)]
+
     def exceptions(self, root, entries, modules, as_of):
         observed = {}
         for index, entry in enumerate(entries):
@@ -195,7 +263,7 @@ class Inspection:
         return observed
 
 
-def inspect(root, manifest, as_of):
+def inspect(root, manifest, as_of, expected=()):
     check = Inspection()
     report = {
         'schema_version': 1, 'as_of': as_of.isoformat(), 'modules': [], 'exceptions': [],
@@ -220,17 +288,20 @@ def inspect(root, manifest, as_of):
             except (ValueError, RecursionError):
                 check.error('invalid_manifest', 'manifest')
             else:
-                if (data.keys() - {'schema_version', 'modules', 'exceptions'}
-                        or type(data.get('schema_version')) is not int or data['schema_version'] != 1
-                        or not isinstance(data.get('modules'), list) or len(data['modules']) > MAX_ENTRIES
-                        or not isinstance(data.get('exceptions', []), list)
-                        or len(data.get('exceptions', [])) > MAX_ENTRIES):
-                    check.error('invalid_manifest', 'manifest')
+                if not valid_manifest(data):
+                    error = 'invalid_rule_map' if data.get('schema_version') == 2 else 'invalid_manifest'
+                    check.error(error, 'manifest')
                 else:
                     modules = check.modules(root, data['modules'])
                     exceptions = check.exceptions(root, data.get('exceptions', []), modules, as_of)
                     report['modules'] = [modules[key] for key in sorted(modules)]
                     report['exceptions'] = [exceptions[key] for key in sorted(exceptions)]
+                    if data['schema_version'] == 2 or expected:
+                        checks = sorted(data.get('checks', []))
+                        rules = check.rules(data.get('rules', []), modules, checks, expected)
+                        report.update(schema_version=2, checks=checks, rules=rules,
+                                      expected_rules=sorted(rule['id'] for rule in expected),
+                                      enforcement_verified=False)
     report['errors'] = sorted(check.errors, key=lambda item: (item['location'], item['code']))
     return report
 
@@ -240,12 +311,16 @@ def main():
     parser.add_argument('--root', required=True, help='Explicit physical project directory')
     parser.add_argument('--manifest', required=True, help='Project-relative TOML selection file')
     parser.add_argument('--as-of', required=True, help='Explicit ISO calendar date, YYYY-MM-DD')
+    parser.add_argument('--expect-rule', action='append', type=expected_rule, default=[],
+                        metavar='MODULE/RULE=LEVEL[:CHECK]', help='Require this exact mapping')
     args = parser.parse_args()
+    if len(args.expect_rule) > MAX_ENTRIES or len({r['id'] for r in args.expect_rule}) != len(args.expect_rule):
+        parser.error('--expect-rule accepts at most 64 unique rule IDs')
     try:
         as_of = calendar_date(args.as_of)
     except ValueError:
         parser.error('as-of must be a valid YYYY-MM-DD calendar date')
-    report = inspect(args.root, args.manifest, as_of)
+    report = inspect(args.root, args.manifest, as_of, args.expect_rule)
     print(json.dumps(report, indent=2, sort_keys=True))
     return 1 if report['errors'] else 0
 

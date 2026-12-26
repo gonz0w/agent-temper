@@ -145,13 +145,16 @@ independent framework work follows its own recorded priority and authority.
 
 ### Design and implement the change
 
-Find the component that owns the behavior, a similar implementation and its
-tests. Follow the project's conventions and configured tools. For a routine
-edit, establish expected behavior and work directly in the owning component.
-Reuse code when its contract fits. Keep names clear, control flow simple and
-mutable state close to its owner. Use types or checks to protect conditions
-that must always hold. Explain non-obvious constraints in comments. Leave
-unrelated cleanup and formatting for separate work.
+Find the behavior's owner, a similar case and its tests. If the existing
+behavior already meets acceptance, show the evidence and leave the code alone.
+Otherwise, make the smallest complete change there. Reuse a library or helper
+when its contract fits. Add an abstraction when a current caller or constraint
+needs it. A hypothetical second format can wait.
+
+Follow local conventions and configured tools. Keep names clear, control flow
+simple and mutable state close to its owner. Protect invariants with types or
+checks. Explain non-obvious constraints in comments. Keep necessary tests and
+error handling even if a shorter patch looks tidy. Defer unrelated cleanup.
 
 When a change crosses a boundary, trace one request to its visible result.
 Check affected callers, older inputs and compatibility promises. Consider what
@@ -162,11 +165,9 @@ service can bound each request and support shutdown. Resolve the main uncertaint
 with one working path before extending the design. Record the choice in the issue
 unless future changes need a lasting contract.
 
-Before adding a dependency or a second implementation of a decision, check
-who owns it and which callers may depend on that owner. For example, a
-fictional report service owns export eligibility. A new preview should ask
-the service for the decision. Check the dependency with an existing import
-rule or trace the call in review.
+Before adding a dependency, check its direction. If a fictional report service
+owns export eligibility, a new preview should ask it for the decision. Check
+the dependency with an existing import rule or trace the call in review.
 
 For a complex repair, use the issue's acceptance to name the change, the behavior
 to preserve and the check that distinguishes them. At the checkpoint, compare the

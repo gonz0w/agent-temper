@@ -89,6 +89,25 @@ stack and risk. Avoid importing a large tool suite without a demonstrated need.
 
 ### Reuse evidence after a change
 
+Imagine a reviewer asks for a change to the file writer in Lantern, a
+fictional report tool. Yesterday’s passing test tells
+you what yesterday’s writer did. For each earlier result, ask whether it
+still applies. If unsure, investigate or refresh the check.
+
+```mermaid
+flowchart TD
+    A{"Still applies to this candidate?"} -->|Yes| B["Link the result and explain why"]
+    A -->|No| C["Refresh the affected check"]
+    A -->|Unsure| D["Investigate applicability"]
+    D -->|Confirmed applicable| B
+    D -->|Changed or unresolved| C
+    B --> E["Check current required gates"]
+    C --> E
+```
+
+A retained result can support a review even when the integration system
+requires a fresh run. The current gates still decide what must pass.
+
 1. Compare the current candidate with the one checked. For each result you plan to
    carry forward, use the check contract to confirm its relevant inputs,
    environment assumptions, and scope still match. Include shared contracts,

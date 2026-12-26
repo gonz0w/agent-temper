@@ -33,6 +33,11 @@ setup documentation. Use a short [repository map](../../templates/repository-map
 only when it improves navigation; retain canonical links instead of copying
 commands, policy, or live status. Do not inventory every file.
 
+For [fictional Parcel](../tutorials/first-issue.md), start with a misspelled
+path. Where does it enter the command? Which code chooses the exit status?
+Where does the diagnostic go? A reader who can answer those questions has a
+useful map even if half the directories remain a mystery.
+
 Have an agent without prior implementation context follow one representative
 behavior through this exercise:
 

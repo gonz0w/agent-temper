@@ -7,6 +7,13 @@ project's navigation.
 Before you start, read the accepted work item and the project's documentation
 policy. Identify the implemented behavior or decision that the page describes.
 
+Try this edit from [fictional Parcel](../tutorials/first-issue.md).
+
+| Draft | What a reader can check |
+| --- | --- |
+| “Parcel handles missing files gracefully.” | Which part is graceful? |
+| “If the file is missing, Parcel names the path on standard error, leaves standard output empty and exits with code `2`.” | The message, both output streams and the exit code. |
+
 1. **Name the reader's task.** Write one sentence stating what the reader will
    learn, do, look up, or understand. Choose the form from the
    [documentation standard](../reference/documentation.md).

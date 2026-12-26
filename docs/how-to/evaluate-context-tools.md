@@ -19,6 +19,11 @@ and a measured improvement on accepted tasks. Each needs different evidence.
 | Compaction | Does a shorter conversation preserve correct continuation? | Use the canonical work record and current source to resume. |
 | Symbol navigation | Does this integration find the required definitions and references for this project? | Use paths, scoped text search and direct source inspection. |
 
+Try judging a fictional summary that says “All tests passed.” The original
+record says “All **local** tests passed. Windows checks unavailable.”
+One small word and a missing sentence change what the next agent can accept.
+Use cases like this to check what survives compaction.
+
 An unavailable control is a limit, not a setting to invent. Markdown instructions
 cannot enable a provider capability or prove that a client used it.
 

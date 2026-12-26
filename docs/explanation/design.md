@@ -11,6 +11,24 @@ next. A product reference answers how the software behaves. Copying live status
 into all three creates competing instructions that age at different rates.
 The method therefore assigns one owner to each kind of fact and links the rest.
 
+Imagine joining fictional [Parcel](../tutorials/first-issue.md) the morning after a
+fix for a mistyped filename. The typo survives. The stack trace is gone.
+Three readers can reconstruct the change without the chat.
+
+```mermaid
+flowchart TD
+    A["Where do I look?"] --> B["Who can publish Parcel?"]
+    A --> C["What did the agent check?"]
+    A --> D["What happens if a file is missing?"]
+    B --> E["Project policy"]
+    C --> F["Issue and linked evidence"]
+    D --> G["Command reference"]
+```
+
+The release operator checks project policy for permission. The reviewer follows
+the issue to the test results. The person writing a script looks up exit code
+`2` in the command reference. Only one of them needs to know the issue number.
+
 ## Use a small core and explicit local choices
 
 Git, SVN, CVS, Jujutsu, and other systems represent history differently. Trackers

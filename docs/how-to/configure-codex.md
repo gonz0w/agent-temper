@@ -4,6 +4,11 @@ Use this guide to add the optional [Codex profile](../../profiles/codex.md) to o
 project. The result is explicit routing for routine support, implementation,
 product-facing work, complex analysis, and separate review. The core method stays tool-neutral.
 
+Imagine a fictional agent assignment to review a fix. You can read the
+intended reviewer model in a file. Can you tell which model actually ran?
+[Check the route](#4-check-configuration-and-actual-routing) before drawing
+that conclusion.
+
 ## Before you start
 
 Before editing, record the scope, applicable gates, and authority using the

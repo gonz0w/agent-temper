@@ -1,5 +1,9 @@
 # Sources and acknowledgements
 
+Looking for the thinking behind a rule? Start with the
+[design rationale](design.md). Use the tables here to trace an idea back
+to its source and see which parts Temper borrowed.
+
 Initial sources reviewed on 2026-10-23. These sources inform the design; they do
 not automatically override the [method](../../METHOD.md) or a project's recorded adoption.
 The prose and templates in this repository are original. External publications

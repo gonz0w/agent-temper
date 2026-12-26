@@ -18,6 +18,11 @@ For a workstation, 20 GB of ordinary disposable output per repository and a
 Image builders need a justified larger budget and shared input accounting. Small
 CI workers need their own explicit limits. Bytes below use decimal GB.
 
+For a fictional example, two builds each peak at 6 GB
+and finish with a 1 GB package apiece. If their peaks coincide,
+allow for 12 GB of new output at once. The two tidy little packages tell you very little
+about the busiest minute of the build.
+
 Create the owned output directory, then run before the allocating step:
 
 ```sh

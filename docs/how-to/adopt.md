@@ -8,6 +8,22 @@ Adoption changes how the project defines and delivers work. It does not choose
 the project's language, replace its product contracts, or grant new integration
 or release authority.
 
+Think of the next agent arriving with an empty chat. Can it find the rules,
+the project’s decisions and the job it should pick up?
+
+```mermaid
+flowchart TD
+    A["Agent entry point"] --> B["Pinned method"]
+    A --> C["Project policy"]
+    A --> D["Work tracker"]
+    C --> E["Selected profiles and local rules"]
+    D --> F["Current issue and discussion"]
+```
+
+The entry point directs the agent to the reviewed method, local policy and
+tracker. Policy identifies which extra rules apply. The issue and its
+discussion tell the agent where to resume.
+
 ## Before you start
 
 Before editing, record the scope, applicable gates, and authority using the

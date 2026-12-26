@@ -28,6 +28,26 @@ in project policy. If a route is missing or scope is ambiguous, expand the
 inspection. Stop the affected action if its applicable requirements or authority
 cannot be determined.
 
+### Pick up an interrupted task
+
+Suppose the last message about a fictional missing-file bug was
+“I found it.” Good news for yesterday’s agent. Today’s agent needs the
+revision, the failing check and the next action.
+
+```mermaid
+flowchart TD
+    A["Read the issue and discussion"] --> B["Compare the handoff with current source and policy"]
+    B --> C{"Still authorized and ready?"}
+    C -->|Yes| D["Resume the next agreed step"]
+    C -->|No or unclear| E["Resolve the gap before dependent work"]
+```
+
+Read the [continuation](#leave-a-usable-continuation), then
+[recheck the evidence](#prepare-relevant-context) and
+[confirm readiness](#select-ready-work). If the issue says the regression
+fails but the branch already contains a fix, check which revision the result
+describes before writing the fix again.
+
 ## Discover and decide
 
 Understand the user, problem, intended outcome, constraints, and current system.

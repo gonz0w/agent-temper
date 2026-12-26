@@ -10,6 +10,11 @@ rule mappings, also [compare the expected rules](check-policy.md#compare-selecte
 Check the actual local results and integration requirements separately.
 An upstream update changes none of these controls automatically.
 
+Imagine a fictional project whose copy matches the reviewed source exactly.
+Its agent entry point still links to last year's instructions. The bytes can
+match while the agent follows the wrong page. Check the
+[active entry point](adopt.md#3-add-local-entry-points) separately.
+
 ## Prepare explicit inputs
 
 First follow the [adoption preflight](preflight-adoption.md) in the owning issue.

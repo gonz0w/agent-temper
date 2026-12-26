@@ -32,6 +32,13 @@ produce the documented safe refusal. Use synthetic files and derive assertions
 from these requirements. Establish actual red then green in a real implementation;
 this paper exercise claims no historical run.
 
+**Try the player’s test.** Imagine a puzzle with three switches. You leave
+only the middle switch on, save, quit and come back. The game proudly says
+“Loaded.” All three switches are off. Which check caught the bug?
+
+Comparing the resumed puzzle with the saved state catches it. Checking that
+the save file exists would let the game get away with that little trick.
+
 ## 3. Apply the policy to different changes
 
 | Proposed change | Expected policy route in this paper case |

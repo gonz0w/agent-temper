@@ -4,6 +4,10 @@ Use this guide after the project owner authorizes adoption. It produces an
 explicit transition from existing practices to a pinned Agent Temper method.
 It does not authorize changes to every repository that shares an owner.
 
+Suppose a fictional team keeps its build instructions in `BUILDING.md`.
+If the commands are current and easy to find, link there. The team can
+adopt Temper without making everyone relearn where the build lives.
+
 Before you start, read the current repository instructions, active work, open
 reviews, supported contracts, and evidence-retention rules. Use the current
 authorized tracker for the retrofit work item.

@@ -114,6 +114,9 @@ generated output. Set finite limits and cleanup/review triggers by artifact clas
 identify canonical retained copies and any active, release, evidence or recovery
 holds. Reuse existing work records for actual candidates and results. Limits do
 not authorize deletion or sharing; record cleanup and recovery authority below.
+For test output, record the cycle window, any exception to the default of three
+per suite, platform and architecture, and which runners enforce it. Identify
+untested paths and where to verify cleanup and hold handling.
 
 ## Agent authority
 

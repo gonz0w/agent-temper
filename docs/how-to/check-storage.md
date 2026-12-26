@@ -1,5 +1,8 @@
 # Check storage before generating output
 
+For a runner that also needs to manage private test logs, see
+[Retain test output](retain-test-output.md).
+
 The optional [storage guard](../../tools/storage_guard.py) uses Python 3.11+ and
 its standard library. It reads metadata and Git objects; it never deletes files,
 installs hooks, rewrites history, starts workloads or grants cleanup authority.

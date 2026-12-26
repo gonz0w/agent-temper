@@ -73,6 +73,32 @@ The owner accepts a local command-line increment. The implementation issue says:
 > **Constraints:** Use the project's accepted stack and local check commands.
 > Keep inventory local. Document the file format and supported command syntax.
 
+**Try it on paper.** What should `kit-desk find kits.csv sewing` print
+for this fictional file?
+
+```csv
+kit,activity,state
+Thimble,sewing,available
+Bobbin,sewing,repair
+Pin Cushion,sewing,probably
+```
+
+“Probably” is a brave answer when needles are involved. It is also an
+unknown state. Even though Thimble matches, the command must leave standard
+output empty, name the file, row, field and cause on standard error,
+and exit with code `2`.
+
+```mermaid
+flowchart TD
+    A{"Is the whole input valid?"} -->|No| B["Exit 2 · Report the error"]
+    A -->|Yes| C{"Any available matches?"}
+    C -->|Yes| D["Exit 0 · List them in file order"]
+    C -->|No| E["Exit 1 · Report no available kit"]
+```
+
+Change `probably` to `allocated` on paper. Now only Thimble appears. If
+Thimble also goes in for repair, the result is `No available kit for sewing.`
+
 The issue maps behavior to evidence:
 
 | Acceptance | Check to perform in the actual project |

@@ -24,6 +24,11 @@ empty modules or repeat their full rules in AGENTS and CONTRIBUTING. Keep settle
 small choices in PROJECT; use [an extension record](../../templates/extension.md)
 only when it improves the reader's task.
 
+Try a quick edit on paper. If the test command changed tomorrow, how many
+copies would you have to fix? In fictional [Parcel](../tutorials/first-issue.md),
+the agent entry point and contributor guide could both link to the same command
+in project policy. The issue would still record the exact command used that day.
+
 ## 2. Select and review the combined rules
 
 For each selected module, identify its path, source identity, owner, applicability,

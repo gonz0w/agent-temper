@@ -4,6 +4,10 @@ Use this guide to move one project from its recorded Agent Temper revision to
 another reviewed revision. Local decisions stay in effect until an authorized
 change explicitly replaces them.
 
+Suppose a fictional upstream revision adds a profile for a new tracker.
+After the update, the file can be on disk while your team still uses its
+original tracker. Check what your policy selects before moving a single issue.
+
 Before you start, read the current `.agent-temper/SOURCE.md`, its checksum
 manifest, `PROJECT.md`, and the project's policy-change authority. Open a
 bounded update work item in the authorized tracker.

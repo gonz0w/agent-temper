@@ -19,6 +19,11 @@ Give each page one main purpose. Link to related information instead of mixing
 an installation procedure with a long design discussion. Create sections when
 readers need them; do not create empty directories to complete a diagram.
 
+Imagine a fictional command that inspects files. “What does
+exit code `2` mean?” belongs in the command reference. “Why did we choose
+that code?” belongs in an explanation. Someone debugging a script at midnight
+will appreciate getting the first answer first.
+
 ## Give each fact one home
 
 | Artifact | Responsibility |

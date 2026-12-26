@@ -6,6 +6,10 @@ with applicable gates and authority identified. This guide adds no execution or
 integration permission. Follow the project's current policy even when the proposed
 change is small.
 
+Imagine a fictional one-line edit that changes “ask before publishing”
+to “publish after review.” The diff fits on a sticky note. The decision
+belongs to whoever controls release authority.
+
 ## Establish scope before edits
 
 Read the issue and discussion, current agent entry point, project policy, source

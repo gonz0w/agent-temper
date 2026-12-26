@@ -12,11 +12,18 @@ You can do the exercise with a text viewer. The typo is included.
 
 ## Learn the workflow
 
-- [Finish a bounded delivery batch](tutorials/bounded-delivery.md): related issues,
-  discovery disposition, attempt limits and a clear integration boundary.
-- [Take a product idea to its first useful increment](tutorials/first-product.md):
-  a fictional discovery, delivery, and feedback exercise.
-- [Walk a Windows game through Temper](tutorials/windows-game.md): a fictional modular policy and development/delivery exercise.
+Follow a decision through a fictional project. Each diagram also has a
+written explanation.
+
+| Question | Worked example |
+| --- | --- |
+| Where does a decision belong? | [Parcel’s policy, issue and reference](explanation/design.md#separate-durable-meaning-from-live-work) |
+| Can we squeeze in one more feature? | [Lantern’s export batch](tutorials/bounded-delivery.md#2-decide-what-discoveries-mean) |
+| What if the last row is wrong? | [Kit Desk’s inventory check](tutorials/first-product.md#3-specify-a-complete-first-task) |
+
+- [Finish a bounded delivery batch](tutorials/bounded-delivery.md) with Lantern.
+- [Take a product idea to its first useful increment](tutorials/first-product.md) with Kit Desk.
+- [Walk a Windows game through Temper](tutorials/windows-game.md) and check that a saved puzzle survives a restart.
 - [Example project policy](../examples/project-policy.md) and
   [example work item](../examples/work-item.md): fictional, filled-in records.
 
@@ -37,6 +44,7 @@ You can do the exercise with a text viewer. The typo is included.
 - [Discover and validate a product increment](how-to/discover-product.md).
 - [Write documentation](how-to/write-documentation.md).
 - [Maintain a repository and orient a fresh agent](how-to/maintain-repository.md).
+- [Check storage before generating output](how-to/check-storage.md).
 - [Retain test output](how-to/retain-test-output.md).
 - [Prepare a release and recovery procedure](how-to/release-software.md).
 

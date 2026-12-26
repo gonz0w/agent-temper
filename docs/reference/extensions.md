@@ -7,6 +7,12 @@ no plugin runtime or configuration language.
 
 ## Decide where a difference belongs
 
+Consider a fictional Windows puzzle game.
+Its team needs to check that an interrupted save leaves a usable checkpoint.
+Should a command-line calculator inherit a Windows playtest? That detail
+belongs with the game. The broader question about preserving data on failure
+can help both teams.
+
 During adoption, identify the actual problem before replacing an existing
 practice. Compare its effect on correctness, clarity, delivery, and maintenance.
 A different tool, filename, or stronger check is not evidence of poor design.

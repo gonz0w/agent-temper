@@ -97,6 +97,11 @@ installation to the release operator. Public publication still requires approval
 | Suppose the valid-file check returns `2` as its total. | Record the candidate failure and stop publication. Do not change the expectation to fit the output. |
 | Restore the recorded known-good installation using the project's verified installation procedure; rerun both checks. | Record the restored artifact identity and actual results. Leave the candidate repair issue open. |
 
+Two different twos appear in this exercise. An **exit code** of `2` for
+a missing file is expected. A **total** of `2` for the rows `1` and `2`
+is a failed check. The release notes would be a poor place to announce
+a new definition of addition.
+
 The example assumes the command is read-only and the installation can be restored.
 For a data-writing service, establish data compatibility and recovery separately.
 Passing these two checks would establish only this smoke contract, not every

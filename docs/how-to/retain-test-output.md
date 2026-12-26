@@ -15,6 +15,11 @@ The first architecture keeps three recent passes, an older failure and an
 interruption. The second keeps its only pass. Compare allocated bytes before
 and after retirement. Available disk space can change for unrelated reasons.
 
+**Why are six logs still there?** Count by architecture. The first keeps
+three recent results plus two protected logs. The second keeps one. The
+[worked retention table](../reference/artifact-lifecycle.md#keep-recent-test-cycles)
+shows how an older failure can outlive a newer pass.
+
 ## Connect a runner
 
 1. Confirm local authority for storage, cleanup, holds and recovery. Use Python

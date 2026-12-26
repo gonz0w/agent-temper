@@ -5,6 +5,10 @@ uncertain. The result is a recorded decision and, when authorized, a bounded
 implementation issue. A clear defect or small understood change can go directly
 through the [work-item template](../../templates/work-item.md).
 
+In [fictional Kit Desk](../tutorials/first-product.md), “manage workshop
+kits” could keep a team busy for years. “Can I find a sewing kit that isn’t
+in the repair pile?” gives the team something it can observe today.
+
 ## Before you start
 
 Read project policy, the request, relevant product contracts, and existing work.

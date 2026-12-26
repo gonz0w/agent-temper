@@ -6,6 +6,11 @@ library, reads inert files, and writes one JSON report to stdout. It performs no
 network, Git, subprocess, consumer/role execution, check dispatch or file repair.
 Reading the method requires none of these tools or metadata files.
 
+Consider the [fictional game's Windows checks](../tutorials/windows-game.md).
+“Did we declare the playtest rule?” and “Did anyone play the game?” need
+different evidence. Use the report to inspect the declaration. Look for
+the actual playtest result in the work record.
+
 ## Select the record deliberately
 
 First [compose the project policy](compose-policy.md). Keep rule prose in its

@@ -41,6 +41,20 @@ During implementation, the lead records these fictional findings:
 | The required serializer cannot represent the specified output value | Link prerequisite L-14 and mark dependent work blocked. The priority owner must select a separate prerequisite or authorize a bounded batch change. |
 | Caching could make repeated exports faster | Search existing findings, then record L-15 in backlog for later milestone prioritization. Do not implement or benchmark it now. |
 
+Try sorting those findings before you read the owner's decision. Caching
+has a compelling argument (“while we're in here…”). Can Lantern meet the
+export promise without it?
+
+```mermaid
+flowchart TD
+    A{"Can Lantern meet acceptance without this work?"}
+    A -->|Yes| B["L-15 · Record caching for later"]
+    A -->|No| C{"Already in scope?"}
+    C -->|Yes| D["L-12 · Fix the truncated file"]
+    C -->|No| E["L-14 · Block dependent work"]
+    E --> F["Ask the priority owner to decide"]
+```
+
 The priority owner selects L-14 into the batch, records why it is necessary and
 updates membership, effort and affected checks before work proceeds. L-15 remains
 unselected. If L-14 were a large independent capability, the owner could instead

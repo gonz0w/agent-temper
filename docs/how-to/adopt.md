@@ -57,6 +57,9 @@ Record the answers in `PROJECT.md`, using the
 tracker, languages, supported platforms, checks, review requirements, and agent
 authority for integration and release. Before substantial generated output, resolve
 [artifact locations, storage bounds, retention and cleanup authority](../reference/artifact-lifecycle.md).
+For test runners, select the [cycle window](../reference/artifact-lifecycle.md#keep-recent-test-cycles)
+or justify a different limit. Identify each entry point that enforces the rule
+and where to find its failure and recovery tests.
 Record who may change each policy and
 how a change becomes effective.
 

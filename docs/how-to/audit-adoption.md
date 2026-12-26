@@ -101,6 +101,49 @@ standard `temper_` templates, malformed templates and unsafe inspected paths are
 errors. Deliberate renames need human comparison with the intended upstream role.
 Unselected roles, `.codex/config.toml` and role permissions at runtime are not checked.
 
+## Check retention evidence
+
+Add `--retention-runner checks.py` to the fictional comparison above to select
+one project-relative entry point. Use a physical path of simple file names.
+Without this option the usual comparison has no retention result. With a
+matching lifecycle document, the optional `retention` field distinguishes
+three levels.
+
+| Level | Evidence |
+| --- | --- |
+| `documented` | The lifecycle matches the pin. There is no root `retention.toml`. Check what the selected revision actually says. |
+| `configured` | The [limits and runner path](retain-test-output.md#connect-a-runner) match the expected format and the selected file exists and is nonempty. |
+| `enforced` | An independently supplied review attests to passing checks for these runner and policy bytes at this Temper pin. |
+
+Before claiming enforcement, have a separate reviewer exercise the actual
+entry point in a disposable environment. Check capacity refusal before work,
+the window across groups, late holds, failure evidence, interruption and
+scratch cleanup. Confirm the usual checks still run and their status survives.
+Record recovery behavior, commands, identities, results and limits in the work
+item. Keep the reviewed TOML record outside the consumer. Use exactly these
+fields, replacing the fictional references and digest placeholders.
+
+```toml
+revision = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+reviewer = "fictional peer"
+record = "fixture-42"
+outcome = "passed"
+policy_sha256 = "<lowercase SHA-256 of retention.toml>"
+runner_sha256 = "<lowercase SHA-256 of checks.py>"
+checks = ["capacity", "cleanup", "failure", "holds", "interruption", "window"]
+```
+
+Add `--retention-review "$REVIEW" --review-sha256 "$TRUSTED_DIGEST"` to the
+same command. Obtain the review digest from the trusted approval record
+independently of the file under inspection. Invalid or stale inputs produce
+`unverified` and an error. Require the intended level explicitly in local
+automation. An exit code of zero alone also permits lower levels.
+
+The auditor cannot authenticate a reviewer, execute the checks or detect a
+changed dependency, alternate invocation or bypass outside the selected files.
+Revoke stale approvals and repeat the review after any such change. Check
+each entry point separately. Overall policy conformance remains unverified.
+
 ## File contract and limits
 
 This version expects these upstream files, plus local `SOURCE.md` and

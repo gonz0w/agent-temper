@@ -87,3 +87,10 @@ Use the read-only [storage preflight and staged-artifact guard](../docs/how-to/c
 with explicit local budgets before substantial output or commits. It does not
 install hooks, delete data or alter consumer policy. Synthetic tests run in the
 verifier; the optional Git index test is skipped when Git is unavailable.
+
+## Optional test log retention
+
+The [runner guide](../docs/how-to/retain-test-output.md) covers private POSIX
+stores, the fictional demo, preview and authorized retirement. The
+[adoption audit](../docs/how-to/audit-adoption.md#check-retention-evidence)
+can check review evidence without running a consumer.

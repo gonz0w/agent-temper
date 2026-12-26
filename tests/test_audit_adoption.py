@@ -109,6 +109,68 @@ class AdoptionAudit(unittest.TestCase):
                             and item['location'] == f'source/{LIFECYCLE}'
                             for item in errors))
 
+    def retention_fixture(self):
+        for parent in (self.source, self.bundle):
+            (parent / LIFECYCLE).write_text('Synthetic lifecycle guide\n')
+        self.manifest(extra_files=(LIFECYCLE,))
+        self.runner = self.consumer / 'fictional.py'
+        self.runner.write_text('raise SystemExit("never execute this input")\n')
+        self.policy = self.consumer / 'retention.toml'
+        self.policy.write_text('runner = "fictional.py"\nkeep = 3\nbudget_bytes = 10000\n'
+                               'reserve_bytes = 50\npeak_bytes = 500\n')
+        self.selected = ['--retention-runner', 'fictional.py']
+        self.review = self.root / 'review.toml'
+        self.review.write_text(
+            f'revision = "{REVISION}"\nreviewer = "fictional peer"\nrecord = "fixture-42"\noutcome = "passed"\n'
+            f'runner_sha256 = "{hashlib.sha256(self.runner.read_bytes()).hexdigest()}"\n'
+            f'policy_sha256 = "{hashlib.sha256(self.policy.read_bytes()).hexdigest()}"\n'
+            'checks = ["capacity", "window", "holds", "failure", "interruption", "cleanup"]\n')
+        self.reviewed = self.selected + ['--retention-review', str(self.review),
+                                        '--review-sha256', hashlib.sha256(self.review.read_bytes()).hexdigest()]
+
+    def test_retention_needs_independent_evidence(self):
+        self.retention_fixture()
+        self.assertNotIn('retention', self.run_audit())
+        self.assertEqual(self.run_audit(extra=self.reviewed)['retention'], 'enforced')
+        self.assertEqual(self.run_audit(extra=self.selected)['retention'], 'configured')
+        self.policy.unlink()
+        self.assertEqual(self.run_audit(extra=self.selected)['retention'], 'documented')
+        self.assertIn('invalid_retention', self.codes(self.run_audit(extra=self.reviewed, expected=1)))
+
+    def test_stale_or_incomplete_review_is_not_enforcement(self):
+        self.retention_fixture()
+        for path in (self.review, self.runner, self.policy):
+            old = path.read_bytes()
+            path.write_bytes(old + b'\n')
+            report = self.run_audit(extra=self.reviewed, expected=1)
+            self.assertEqual(report['retention'], 'unverified')
+            path.write_bytes(old)
+        self.review.write_text(self.review.read_text().replace('"holds", ', ''))
+        self.reviewed[-1] = hashlib.sha256(self.review.read_bytes()).hexdigest()
+        for args in (self.reviewed, self.reviewed[:-2], self.reviewed[2:]):
+            self.assertIn('invalid_retention', self.codes(self.run_audit(extra=args, expected=1)))
+
+    def test_retention_input_limits_and_path_boundary(self):
+        self.retention_fixture()
+        self.policy.write_text(self.policy.read_text().replace('keep = 3', 'keep = true'))
+        self.assertIn('invalid_retention', self.codes(self.run_audit(extra=self.selected, expected=1)))
+        self.retention_fixture()
+        for runner in ('../outside', '/absolute', '.git/config'):
+            self.assertIn('invalid_retention', self.codes(
+                self.run_audit(extra=['--retention-runner', runner], expected=1)))
+        self.runner.unlink()
+        self.runner.symlink_to(self.review)
+        self.assertIn('unsafe_path', self.codes(self.run_audit(extra=self.selected, expected=1)))
+
+    def test_review_must_have_an_explicit_unambiguous_pass(self):
+        self.retention_fixture()
+        record = self.review.read_text()
+        for content in (record.replace('passed', 'failed'), record.replace('outcome = "passed"', ''),
+                        record + 'status = "incomplete"\n'):
+            self.review.write_text(content)
+            self.reviewed[-1] = hashlib.sha256(self.review.read_bytes()).hexdigest()
+            self.assertIn('invalid_retention', self.codes(self.run_audit(extra=self.reviewed, expected=1)))
+
     def test_selected_role_subset_and_overrides_are_observations(self):
         path = self.consumer / '.codex/agents/temper_product.toml'
         path.write_text(ROLE.replace('synthetic-model', 'local-model') + 'custom = true\n')

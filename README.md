@@ -1,85 +1,76 @@
+<p align="center">
+  <img src="docs/assets/temper.png" width="148" alt="A bright-eyed robot with an anvil for a chin and a flame on its helmet">
+</p>
+
 # Agent Temper
 
-**The engineering discipline for software agents.**
+**Give your coding agent a clear job. Get back a change you can review.**
 
-Clear issues. Simple designs. Verified delivery.
+Agent Temper is a Markdown playbook for working with coding agents. You record
+project decisions once, agree on what each change should do, and ask the agent
+to show how it checked the result. The next session can pick up where the last
+one stopped.
 
-Agent Temper gives software agents a repeatable way to turn an agreed outcome into
-working software that people can understand, review, and maintain. It covers work
-tracking, project decisions, implementation, testing, documentation, review, and
-delivery. Each project chooses its tools and records its policies once.
+[**Try the walkthrough**](docs/tutorials/first-issue.md) · [Read the method](METHOD.md) · [Adopt Temper](docs/how-to/adopt.md) · [Browse the docs](docs/README.md)
 
-The method is independent of language, version control, forge, and agent vendor.
-The first concrete profile uses GitHub Issues and pull requests. Reading and using
-the method requires no installed tool, service, or agent framework.
+## One typo, one small fix
 
-## Start here
+You type `parcel inspect reciepts.csv`. The file is called `receipts.csv`.
+Parcel gives you a stack trace. You already know how to spell *most* of the word.
 
-| Your goal | Start with |
+In this fictional example, you ask an agent to “improve errors.” What would
+you accept? A friendlier message? A spelling suggestion? A search of your disk?
+
+With Temper, you settle that question in the issue before the agent starts.
+
+| What goes in the issue | What the reviewer can check |
 | --- | --- |
-| Understand the method | [The core method](METHOD.md) |
-| See a complete example | [Take an issue through delivery](docs/tutorials/first-issue.md) |
-| Keep related work on track | [Finish a bounded delivery batch](docs/tutorials/bounded-delivery.md) |
-| Turn a product idea into useful work | [Discover and validate a product increment](docs/how-to/discover-product.md) and [first-product tutorial](docs/tutorials/first-product.md) |
-| Set up a project | [Adopt Agent Temper](docs/how-to/adopt.md) and [onboarding questions](templates/onboarding.md) |
-| Improve an existing repository | [Retrofit a project](docs/how-to/retrofit.md) |
-| Keep a repository usable | [Maintain a repository](docs/how-to/maintain-repository.md) |
-| Limit test output | [Retain test output](docs/how-to/retain-test-output.md) |
-| Prepare software delivery | [Release and recovery guide](docs/how-to/release-software.md) |
-| Compose project-specific policy | [Policy composition guide](docs/how-to/compose-policy.md) and [fictional Windows game](docs/tutorials/windows-game.md) |
-| Adapt useful practices | [Profiles, local rules, and adoption feedback](docs/reference/extensions.md) |
-| Route Codex work by model | [Configure Codex model routing](docs/how-to/configure-codex.md) |
-| Write useful documentation | [Documentation method](docs/reference/documentation.md) |
-| Contribute here | [Contribution guide](CONTRIBUTING.md) and [project policy](PROJECT.md) |
+| Tell me which file is missing. | One line on standard error names `reciepts.csv`. No stack trace. |
+| Keep scripts working. | A missing file returns exit code `2` with empty standard output. Valid files still work as before. |
+| Leave the filename to me. | The change adds no file search or automatic recovery. |
 
-## What changes when a project adopts it
+```mermaid
+flowchart LR
+    A["Agree on the fix"] --> B["Reproduce the bug"]
+    B --> C["Change the diagnostic"]
+    C --> D["Check both paths"]
+    D --> E["Review the evidence"]
+```
 
-- Work has one authoritative tracker, bounded outcomes, and observable acceptance.
-- Agents ask about missing or conflicting project policy before dependent work.
-- Recorded decisions persist until an authorized change replaces them.
-- Implementation stays within the agreed scope and uses the smallest suitable design.
-- Tests, documentation, and review show what the change actually delivers.
-- People receive clear setup instructions, understandable changes, and honest limits.
+Now imagine the session ends just after the test catches the bug. The next
+agent finds the failing command, revision and next step in the issue. It can
+fix the message, check both missing and valid files, and show the reviewer
+what changed. Nobody needs to excavate Tuesday’s chat.
 
-Adoption is an explicit project change. It does not change permissions, select a
-language, migrate a backlog, or authorize deployment. Projects pin a reviewed
-framework revision and keep their own choices in a project policy.
+[Follow Parcel from the bug report to review →](docs/tutorials/first-issue.md)
 
-## Status and scope
+## Bring Temper to your project
 
-This is the initial draft. The method, templates, and local checks are available
-for evaluation. Cross-project effectiveness has not yet been established by pilots.
-There is no published release to pin; use an exact reviewed source revision until
-a release is approved. See [work in GitHub](https://github.com/gonz0w/agent-temper/issues)
-for current assignments and [milestones](https://github.com/gonz0w/agent-temper/milestones)
-for capability goals.
+The core works with your language, tracker and agent. There’s nothing to install.
+Your project keeps control of permissions, merges and releases.
 
-The repository contains original guidance, reusable Markdown and optional Codex
-configuration templates, and small Python checks. An
-[optional decision-assistance example](examples/decision-assistance/README.md)
-offers an offline fixed-answer demonstration and an opt-in Codex client backend.
-The repository does not contain an agent runtime, a hosted documentation stack, or a required
-collection of development tools.
+- **Starting fresh?** Use the [onboarding questions](templates/onboarding.md) to
+  decide what an agent can do alone, then [adopt the method](docs/how-to/adopt.md).
+- **Already have a workflow?** [Map your existing rules](docs/how-to/retrofit.md)
+  before adding anything. Pick only the [templates](templates/README.md) you need.
+- **Want to see the moving parts?** Compare a [project policy](examples/project-policy.md)
+  with a [work item](examples/work-item.md). One survives the next hundred fixes.
+  The other ends with this one.
+
+**Draft for evaluation.** Cross-project effectiveness remains unproven.
+Until a release is published, pin an exact reviewed commit. Adoption grants
+no new permissions. See [issues](https://github.com/gonz0w/agent-temper/issues)
+and [milestones](https://github.com/gonz0w/agent-temper/milestones) for current work.
 
 ## Validate a checkout
 
-Use Python 3.11 or later. From the repository root, run:
+From the repository root, use Python 3.11 or later to run the offline checks.
 
 ```sh
 python3 tools/verify.py
 ```
 
-This runs the checker regression tests and offline document checks. It needs no
-network connection, package installation, or Git metadata. See
-[check coverage and limits](tools/README.md). A passing result does not establish
-the correctness of the method or formal ASD-STE100 compliance.
+Exit code `0` means the checker tests and document checks passed. No packages,
+network or Git metadata are required. See [coverage and limits](tools/README.md).
 
-## Find your way
-
-- [Documentation index](docs/README.md): learning, task guides, reference, and rationale.
-- [Templates](templates/README.md): copy only the documents a project needs.
-- [GitHub profile](profiles/github.md): map the method to issues and reviews.
-- [Codex profile](profiles/codex.md): optionally route bounded work to suitable models.
-- [Sources and acknowledgements](docs/explanation/sources.md): where the ideas came from.
-- [Security](SECURITY.md), [contributing](CONTRIBUTING.md), and [BSD-3-Clause license](LICENSE).
-
+[Contributing](CONTRIBUTING.md) · [Project policy](PROJECT.md) · [Security](SECURITY.md) · [Sources](docs/explanation/sources.md) · [BSD-3-Clause](LICENSE)

@@ -11,7 +11,10 @@ tracker; do not create real backlog entries from this example.
 ## 1. Establish the project's decisions
 
 Imagine **Parcel**, a small command-line tool that inspects local data files.
-Its owner has accepted these decisions in project policy:
+Your folder contains only `receipts.csv`. You type `parcel inspect reciepts.csv`
+and get a stack trace. You want enough information to spot the typo.
+
+Before you write the issue, check what Parcel’s owner has already decided.
 
 | Decision | Accepted answer |
 | --- | --- |
@@ -69,6 +72,19 @@ Use the [work-item template](../../templates/work-item.md) in a real project.
 **Check:** The agent can explain the behavior to build and the behavior to
 preserve. “Improve errors” alone would not supply that information. This issue
 does not require a new language, service, abstraction, or planning document.
+
+### Try the reviewer’s chair
+
+Suppose the command exits with code `2` and prints this one line to **standard
+output**. Would you accept the fix?
+
+```text
+File not found: reciepts.csv
+```
+
+**Check your answer.** The message names the right path, but it goes to the
+wrong stream. A script that reads standard output as data could swallow the
+error as its first receipt. The test needs to check both streams.
 
 ## 3. Define independent checks before implementation
 

@@ -6,7 +6,8 @@ import subprocess
 import sys
 import unittest
 
-MODULE = Path(__file__).resolve().parents[1] / 'examples/decision-assistance/advice.py'
+ROOT = Path(__file__).resolve().parents[1]
+MODULE = ROOT / 'examples/decision-assistance/advice.py'
 spec = importlib.util.spec_from_file_location('decision_advice', MODULE)
 advice = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(advice)
@@ -162,7 +163,13 @@ class DecisionAssistance(unittest.TestCase):
         self.assertEqual(advice.evaluate(req, huge_reply)['reason'], 'invalid-response')
 
     def test_offline_demo_is_usable(self):
-        result = subprocess.run([sys.executable, str(MODULE)], capture_output=True, text=True, timeout=5)
+        # Check the published command, but never execute text from the guide.
+        script = MODULE.relative_to(ROOT).as_posix()
+        guide = MODULE.with_name('README.md').read_text(encoding='utf-8')
+        self.assertTrue(f'```sh\npython3 {script}\n```' in guide,
+                        f'Demo guide must show the offline command: python3 {script}')
+        result = subprocess.run([sys.executable, script], cwd=ROOT,
+                                capture_output=True, text=True, timeout=5)
         self.assertEqual(result.returncode, 0, result.stderr)
         import json
         demo = json.loads(result.stdout)

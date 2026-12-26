@@ -92,6 +92,11 @@ tool leaves the procedure unverified. If the supported command changed, correct
 stale instructions within scope and link or file unrelated findings. If the
 procedure conflicts with policy, stop the affected action for a decision.
 
+For a command prone to drift, let an existing test compare the published
+example with a reviewed invocation. Run only that fixed invocation in an
+authorized fixture and check its output. Never feed arbitrary Markdown to
+a shell.
+
 Automated checks can detect broken links and missing fields. They cannot prove
 that instructions are safe, complete, comprehensible, or formally STE-compliant.
 Review those properties directly. Update documentation with the behavior it

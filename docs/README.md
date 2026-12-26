@@ -1,11 +1,17 @@
 # Documentation
 
-Choose the page that matches your goal. Start with [the method](../METHOD.md) for
-the shared rules and [the project policy](../PROJECT.md) for this repository's choices.
+New here? [Follow a missing file through review](tutorials/first-issue.md).
+You can do the exercise with a text viewer. The typo is included.
+
+| If you need to decide… | Read |
+| --- | --- |
+| What every adopting project agrees to | [The core method](../METHOD.md) |
+| Which decisions belong to your team | [Onboarding questions](../templates/onboarding.md) |
+| How this repository works | [Agent Temper project policy](../PROJECT.md) |
+| Where to leave work for the next session | [Continuation guidance](reference/workflow.md#leave-a-usable-continuation) |
 
 ## Learn the workflow
 
-- [Take an issue through delivery](tutorials/first-issue.md): a small worked example.
 - [Finish a bounded delivery batch](tutorials/bounded-delivery.md): related issues,
   discovery disposition, attempt limits and a clear integration boundary.
 - [Take a product idea to its first useful increment](tutorials/first-product.md):
@@ -16,22 +22,31 @@ the shared rules and [the project policy](../PROJECT.md) for this repository's c
 
 ## Complete a task
 
-- [Compose project policy](how-to/compose-policy.md).
-- [Check declared policy selections](how-to/check-policy.md).
+### Set up or update a project
+
+- [Retrofit an existing repository](how-to/retrofit.md).
 - [Preflight adoption scope and gates](how-to/preflight-adoption.md).
+- [Compose project policy](how-to/compose-policy.md).
 - [Adopt Agent Temper](how-to/adopt.md).
+- [Check declared policy selections](how-to/check-policy.md).
 - [Audit an adoption without changing it](how-to/audit-adoption.md).
 - [Update a pinned adoption](how-to/update.md).
+
+### Develop and deliver software
+
+- [Discover and validate a product increment](how-to/discover-product.md).
+- [Write documentation](how-to/write-documentation.md).
+- [Maintain a repository and orient a fresh agent](how-to/maintain-repository.md).
+- [Retain test output](how-to/retain-test-output.md).
+- [Prepare a release and recovery procedure](how-to/release-software.md).
+
+### Choose optional agent tools
+
 - [Configure optional Codex model routing](how-to/configure-codex.md).
 - [Evaluate optional context tools](how-to/evaluate-context-tools.md): caching,
   compaction and symbol navigation without changing the quality bar.
 - [Try optional decision assistance](../examples/decision-assistance/README.md):
   offline advice/replay checks and an opt-in Codex client backend.
-- [Retrofit an existing repository](how-to/retrofit.md).
-- [Write documentation](how-to/write-documentation.md).
-- [Discover and validate a product increment](how-to/discover-product.md).
-- [Maintain a repository and orient a fresh agent](how-to/maintain-repository.md).
-- [Prepare a release and recovery procedure](how-to/release-software.md).
 
 ## Look up a rule
 

@@ -53,6 +53,7 @@ class Adapter(Protocol):
     def stop(self, expected): ...
     def retire(self, expected): ...
     def measure(self) -> int: ...
+    def recovery_state(self, run) -> tuple[str, str, str]: ...
 
 
 def validate(run, items):
@@ -68,10 +69,12 @@ def validate(run, items):
             raise ValueError('incomplete resource registration')
 
 
-def release(adapter, expected, receipt):
+def release(adapter, expected, receipt, approved):
     """Caller holds exclusive custody of the complete dependency graph."""
     key = expected.key
     current = adapter.inspect(key)
+    if approved is not None and current != approved.get(key):
+        raise ValueError('live resource changed after preview')
     if current is None:
         return
     if (current != replace(expected, running=current.running) or current.hold
@@ -97,6 +100,10 @@ def close(adapter: Adapter, run: Run):
     result = Receipt(*adapter.result(run))
     items = adapter.registered(run)
     validate(run, items)
+    return _walk(adapter, items, result)
+
+
+def _walk(adapter, items, result, approved=None):
     pending = {r.key: r for r in items if r.lifetime == 'ephemeral'}
     result.retained = [r.key for r in items if r.key not in pending]
     blocked = {}
@@ -114,9 +121,11 @@ def close(adapter: Adapter, run: Run):
             for key in sorted(leaves):
                 item = pending.pop(key)
                 try:
+                    if key in result.holds:
+                        raise ValueError(result.holds[key])
                     if key in blocked:
                         raise ValueError('still required by ' + blocked[key])
-                    release(adapter, item, result)
+                    release(adapter, item, result, approved)
                 except (OSError, ValueError) as error:
                     result.holds[key] = str(error)
                     blocked.update(dict.fromkeys(item.needs, key))
@@ -149,6 +158,10 @@ def execute(adapter: Adapter, run: Run, items, check):
     return receipt
 
 
+class NoOutcome(ValueError):
+    """Confirmed interrupted producer without a final result."""
+
+
 class Fake:
     """Exclusive in-memory provider. No process, disk or network operations."""
     def __init__(self):
@@ -157,6 +170,10 @@ class Fake:
         self.results = {}
         self.events = []
         self.fail = set()
+        self.recovery = ('unknown', '', '')
+
+    def recovery_state(self, run):
+        return self.recovery
 
     def event(self, name):
         if name in self.fail:
@@ -188,7 +205,7 @@ class Fake:
 
     def result(self, run):
         if run not in self.results:
-            raise ValueError('missing outcome and diagnostic receipt')
+            raise NoOutcome('no final outcome recorded')
         return self.results[run]
 
     def inventory(self):
@@ -217,6 +234,80 @@ class Fake:
 
     def close(self, run):
         return close(self, run)
+
+
+@dataclass(frozen=True)
+class Plan:
+    run: Run
+    registration: tuple[Resource, ...]
+    inventory: tuple[Resource, ...]
+    conflicts: tuple[tuple[str, Resource | None], ...]
+    authority: tuple[str, str, str]
+    outcome: tuple[str, int | None]
+    actions: tuple[str, ...]
+    holds: tuple[tuple[str, str], ...]
+
+
+def preview(adapter: Adapter, run: Run):
+    """Simulate the same walk on inert values. Never call provider mutation methods."""
+    items = tuple(adapter.registered(run))
+    validate(run, items)
+    authority = adapter.recovery_state(run)
+    owner, policy, evidence = authority
+    blocked = False
+    try:
+        outcome = adapter.result(run)
+    except NoOutcome:
+        outcome = ('unknown', None)
+    except (OSError, ValueError):
+        outcome = ('unknown', None)
+        blocked = True
+    receipt = Receipt(*outcome)
+    if blocked:
+        receipt.holds.update((r.key, 'verify unreadable result') for r in items)
+    shadow = Fake()
+    try:
+        inventory = tuple(adapter.inventory())
+    except (OSError, ValueError):
+        inventory = ()
+        receipt.holds.update((r.key, 'inventory unavailable') for r in items)
+    for row in inventory:
+        if row.key in shadow.live:
+            receipt.holds[row.key] = 'resolve conflicting inventory'
+            for key in shadow.live[row.key].needs + row.needs:
+                receipt.holds[key] = 'resolve conflicting consumer'
+        shadow.live[row.key] = row
+    conflicts = []
+    for key in sorted(shadow.live.keys() | {item.key for item in items}):
+        if owner != 'gone' or not all(isinstance(v, str) and v.strip() for v in (policy, evidence)):
+            receipt.holds[key] = 'confirm owner exit, recovery policy and diagnostic receipt'
+            continue
+        try:
+            listed = shadow.live.get(key)
+            current = adapter.inspect(key)
+            if current != listed:
+                conflicts.append((key, current))
+                receipt.holds[key] = 'reconcile inventory with current identity'
+                for observation in (listed, current):
+                    if observation is not None:
+                        for dependency in observation.needs:
+                            receipt.holds[dependency] = 'resolve conflicting consumer ' + key
+        except (OSError, ValueError):
+            receipt.holds[key] = 'inspection unavailable'
+    _walk(shadow, items, receipt)
+    return Plan(run, items, inventory, tuple(conflicts), authority, outcome, tuple(receipt.actions),
+                tuple(sorted(receipt.holds.items())))
+
+
+def recover(adapter: Adapter, plan: Plan, *, authorized=False):
+    """Caller must hold exclusive provider custody from recheck through completion."""
+    if authorized is not True:
+        raise PermissionError('obtain separate approval for this exact plan')
+    if preview(adapter, plan.run) != plan:
+        raise ValueError('stale plan; inspect again before seeking new approval')
+    receipt = Receipt(*plan.outcome, holds=dict(plan.holds))
+    return _walk(adapter, plan.registration, receipt,
+                 {r.key: r for r in plan.inventory})
 
 
 if __name__ == '__main__':

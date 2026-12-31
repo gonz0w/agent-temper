@@ -128,3 +128,35 @@ Stop on drift. In the fictional fixture, after these checks the owner permits
 only `git update-ref -d refs/heads/done EXPECTED_TIP` for a verified integrated
 test branch. Confirm its absence, surviving tips, worktrees and evidence. Record
 the result against the work item. The example grants no live mutation authority.
+
+## Reconcile an interrupted run
+
+Use the [resource registration](../reference/artifact-lifecycle.md#register-and-close-resources)
+and the [optional adapter](retain-test-output.md#close-owned-resources).
+Start with one known run. Read its durable registration, outcome, current
+provider inventory and the full graph of consumers within the authorized scope.
+Include inactive dependents. A missing heartbeat can prompt inspection only.
+
+1. Implement `recovery_state(run)` with independently verified owner status,
+   current policy identity and the identity of preserved evidence. Report
+   `gone` only after confirming the producer exited and cannot resume. Include
+   live locks, generations and holds in each observation. Unknown identity,
+   active owners or incomplete evidence block the affected chain.
+2. Call `preview(adapter, run)` to simulate closeout without mutation. It binds
+   the registration, current resources, recovery facts and check result to
+   ordered actions and holds. Keep stable inventory ordering. If the owner died
+   before recording a final result, save the available diagnostics and report
+   `NoOutcome`. A corrupt or unreadable receipt must block recovery.
+3. Review the exact plan under local policy. Acquire exclusive custody. Only
+   after separate authorization, call `recover(adapter, plan, authorized=True)`.
+   Never source that flag from the producer. The example repeats the preview
+   and checks each identity before acting. The adapter must enforce the same
+   conditions through each operation. Do not use it when custody is uncertain.
+4. Preserve the original outcome. Record confirmed actions, residual state,
+   unresolved evidence and the next owner. After a partial result or a stale
+   preview, inspect again and obtain approval for the remaining actions.
+
+For a fictional interrupted VM, a failed retirement after shutdown leaves the
+stopped instance and its disk in place. The next preview proposes retirement
+without another stop. A new consumer keeps the disk held. A completed cleanup
+does not turn an unknown test outcome into a pass.

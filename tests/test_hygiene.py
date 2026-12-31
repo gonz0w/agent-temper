@@ -26,7 +26,8 @@ class Hygiene(unittest.TestCase):
         self.commit('initial')
 
     def git(self, *args, repo=None):
-        return subprocess.check_output(['git', '-C', repo or self.repo, *args],
+        return subprocess.check_output(['git', '-C', repo or self.repo,
+                                        '-c', 'user.useConfigOnly=true', *args],
                                        env=self.env, timeout=10, text=True).strip()
 
     def commit(self, name, repo=None):
@@ -94,6 +95,8 @@ class Hygiene(unittest.TestCase):
         self.assertIn('untracked', report['@checkout'][1])
         clone = self.base/'copy'
         self.git('clone', '-q', '--no-local', str(self.repo), str(clone))
+        self.git('config', 'user.name', 'Fictional', repo=clone)
+        self.git('config', 'user.email', 'fixture@example.invalid', repo=clone)
         self.commit('unique', clone)
         copy = hygiene.inspect(clone, 'trunk', protected=set())
         self.assertNotEqual(copy['trunk'][0], report['trunk'][0])

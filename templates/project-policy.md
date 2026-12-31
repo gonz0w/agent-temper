@@ -109,8 +109,9 @@ bundle. Record runtime verification and evaluation evidence in the adoption work
 item; a model choice never changes the authority table below. Omit this guidance
 when the project does not use model routing.
 
-Use the [artifact lifecycle]({{FRAMEWORK_PATH}}/docs/reference/artifact-lifecycle.md) for substantial
-generated output. Set finite limits and cleanup/review triggers by artifact class;
+Use the [artifact lifecycle]({{FRAMEWORK_PATH}}/docs/reference/artifact-lifecycle.md#register-and-close-resources)
+before substantial allocation and at handoff, including after interruption.
+Set finite limits and cleanup or review triggers by resource class. Then
 identify canonical retained copies and any active, release, evidence or recovery
 holds. Reuse existing work records for actual candidates and results. Limits do
 not authorize deletion or sharing; record cleanup and recovery authority below.

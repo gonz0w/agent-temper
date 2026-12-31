@@ -42,7 +42,8 @@ work while a required answer is pending; do not proceed with dependent work.
   short repository map improve the existing architecture references?
 - When are TDD, a failing reproduction, integration tests, or manual checks required?
 - Which checks need a real system or external service, and what evidence is enough?
-- Where do generated output, retained evidence, reusable downloads and caches live?
+- Before allocation, how do you [register resources](../docs/reference/artifact-lifecycle.md#register-and-close-resources)
+  and who can recover an interrupted run? Where do outputs and evidence live?
   What storage bounds and cleanup/review events apply, who owns them, and which
   active-work, dependency, release or recovery holds prevent removal?
 - What documentation, naming, licensing, and writing conventions apply?

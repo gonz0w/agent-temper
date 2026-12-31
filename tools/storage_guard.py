@@ -47,6 +47,57 @@ def allocated_bytes(roots):
     return total
 
 
+def observe(roots):
+    """One output class on one device. None means no safe measurement."""
+    roots = [Path(p) for p in roots]
+    try:
+        if not roots or any(p.absolute() != p.resolve() for p in roots):
+            return None
+        devices = {p.stat().st_dev for p in roots}
+        if len(devices) != 1:
+            return None
+        return devices.pop(), allocated_bytes(roots), shutil.disk_usage(roots[0]).free
+    except (OSError, ValueError, AttributeError):
+        return None
+
+
+def assess(limits, samples, peaks):
+    """Map scoped names to problems. Supply all overlapping demands in bytes."""
+    if not limits.keys() == samples.keys() == peaks.keys():
+        raise ValueError('every scope needs a policy, observation and peak')
+    problems = {key: [] for key in limits}
+    devices = {}
+    for key, (budget, reserve) in limits.items():
+        peak = peaks[key]
+        if any(type(n) is not int or n < 0 for n in (peak, reserve, budget)) or not budget:
+            raise ValueError('invalid byte limit')
+        if samples[key] is None:
+            problems[key].append('measurement unavailable; defer this allocation')
+            continue
+        device, used, free = samples[key]
+        if any(type(n) is not int or n < 0 for n in (device, used, free)):
+            raise ValueError('invalid device or measurement')
+        if used + peak > budget:
+            problems[key].append(f'output budget exceeded: {used} allocated + {peak} peak > {budget} bytes')
+        devices.setdefault(device, []).append(key)
+    for keys in devices.values():
+        peak = sum(peaks[k] for k in keys)
+        free = min(samples[k][2] for k in keys)
+        reserve = max(limits[k][1] for k in keys)
+        if free - peak < reserve:
+            for key in keys:
+                problems[key].append(f'shared reserve exceeded: {free} free - {peak} peak < {reserve} bytes')
+    return problems
+
+
+def difference(before, after):
+    """Signed changes on the same device. Neither value proves exclusive reclaim."""
+    if before is None or after is None or before[0] != after[0]:
+        return None
+    return dict(allocation_change_bytes=after[1] - before[1],
+                free_change_bytes=after[2] - before[2])
+
+
 def blob_problem(name, size, maximum, allowed):
     if name in allowed:
         return None

@@ -95,3 +95,39 @@ unexpected files or missing data, isolate the store and preserve all remaining
 evidence. Reconcile against the work record under local recovery authority.
 Do not edit the ledger to bypass a refusal. If a fresh store is needed, account
 for both stores and preserve the old window and holds during recovery.
+
+## Close owned resources
+
+Run `python3 -B tools/closeout.py` from the Temper root for a fictional index
+build. The [optional example](../../tools/closeout.py) uses an in-memory adapter.
+Expect a passing check, one retirement and a count falling from one resource to
+zero. No host resource is selected.
+
+Use the [resource contract](../reference/artifact-lifecycle.md#register-and-close-resources)
+before the run. Map each registered key and generation to one stable provider
+identity. Include the work item, run, owner and executor. Record limits, review
+trigger, permitted operations and diagnostic destination in the same work record.
+Use the [capacity check](check-storage.md#measure-an-owned-run) before acquisition.
+
+1. Supply a trusted adapter for a bounded scope under exclusive custody. Its
+   registration must survive interruption before acquisition. Record prior
+   shared, persistent or external dependencies without creating or claiming them.
+   Acquire only authorized resources. Never reuse an existing run identity.
+2. Call `execute(adapter, run, items, check)`. The callback returns an integer
+   exit status. It can call `retention.run` and return its exit code. Keep that
+   log store outside scratch. Capture diagnostics even on failure. The adapter
+   must durably record the outcome and verify evidence before allowing cleanup.
+3. Inspect both the original result and `receipt.clean`. A failed check stays
+   failed even after cleanup. A caught keyboard interruption has no invented
+   exit code. Other exceptions propagate after finalization. Inspect the
+   durable record, retained resources and unresolved holds before continuing.
+
+The adapter must provide complete, current inventory including outside users.
+Use authoritative absence only for a confirmed missing resource. Report an
+unavailable observation or denied operation with `OSError` or `ValueError`.
+Measure in a documented unit. Enforce permissions, locks, holds, ownership and
+generation at the operation itself. Stop gracefully, then confirm the stopped
+state before retiring disposable output. Hold uncertain results and dependencies.
+If the provider cannot guarantee these conditions, use inspection only.
+The fake models these boundaries in one process. It cannot prove real shutdown,
+host locking or durable storage. Keep the project's existing log retention rules.

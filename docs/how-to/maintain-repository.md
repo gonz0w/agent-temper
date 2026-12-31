@@ -93,3 +93,38 @@ Complete the maintenance item when its recorded inspection and reconciliation
 conditions are met and its required review is complete. Finding a defect can
 complete an investigation while leaving the repair open. If the pass is
 interrupted, leave the [continuation checkpoint](../reference/workflow.md#leave-a-usable-continuation).
+
+## Check repository hygiene
+
+Identify the authorized checkout, integration strategy, protected refs, active
+owners and tracker records. Include open reviews and dependencies. Hold local
+commits, stashes, untracked changes, recovery history and missing worktrees
+until their disposition is known. An integrated tip still needs a decision.
+
+For a trusted local Git checkout the optional [read-only example](../../tools/hygiene.py)
+provides `inspect(root, default, protected=..., active=..., remote_refs=...)`.
+Supply the actual default branch and sets of protected and active local names.
+For a fictional library these might be `trunk`, `{"stable"}` and `{"parser"}`.
+Supply full tracking ref names mapped from a separately verified upstream
+inventory. Omit that input when the remote state is unknown. The example
+neither contacts a remote nor follows links into other worktrees.
+
+Read the tip or checkout digest, reason and next action for each entry.
+Treat an incomplete or failed inventory as unavailable. Inspect only named
+additional worktrees or clones with separate authority.
+
+| Finding | Decision before any change |
+| --- | --- |
+| Ancestor of the default branch | Verify the actual integration, tip and remaining owners. For a squash or rebase, compare the reviewed patch and canonical result. A matching tree alone is insufficient. |
+| Local or missing upstream, duplicate clone | Compare full ref tips, unpushed commits, stashes, reflogs, worktrees, backups and unique files with their canonical destination. Preserve uncertain or unique work. |
+| Missing or locked worktree | Check owner, mount availability, administrative record and recovery needs. Use supported worktree diagnostics and preview only. |
+| Possibly stale tracking ref | Verify remote identity, current advertisement, fetch mapping, protected refs and tag settings before a scoped prune preview. Keep remote deletion separate. |
+| Generated or oversized file | Check ownership and holds. Use the [staged or current-tree guard](check-storage.md#keep-generated-binaries-out-of-new-git-changes) once for the selected boundary. Neither check covers historical objects. |
+
+Before a locally authorized operation, compare a fresh inventory with the exact
+preview under exclusive custody. Recheck owner, tracker, dependencies, working
+files and policy independently. Status codes do not identify file contents.
+Stop on drift. In the fictional fixture, after these checks the owner permits
+only `git update-ref -d refs/heads/done EXPECTED_TIP` for a verified integrated
+test branch. Confirm its absence, surviving tips, worktrees and evidence. Record
+the result against the work item. The example grants no live mutation authority.

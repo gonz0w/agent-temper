@@ -91,3 +91,44 @@ and the event that permits its cleanup. If required evidence prevents meeting a
 budget, stop new generation instead of discarding it. Integration into actual
 runners requires consumer review, negative tests and their existing acceptance
 gates; neither this example nor central integration proves consumer rollout.
+
+## Measure an owned run
+
+Attach each [registered resource](../reference/artifact-lifecycle.md#register-and-close-resources)
+to a named output class and location. Give each class one or more direct roots
+on a single filesystem. Supply limits from reviewed project or CI policy in
+bytes. Include scratch on other volumes and the cost of temporary copies.
+Count each immutable shared input in one scope. Include its first download in
+the overlapping peak only if it is missing.
+
+The optional [storage guard](../../tools/storage_guard.py) accepts mappings.
+This fictional example uses simulated observations. Each tuple gives a device,
+allocated bytes and free bytes. The two writers share a device.
+
+```python
+from storage_guard import assess
+
+limits = {"scratch": (100, 10), "service": (120, 20)}
+samples = {"scratch": (1, 50, 100), "service": (1, 70, 99)}
+problems = assess(limits, samples, {"scratch": 40, "service": 40})
+```
+
+The limits pair a class budget and a free reserve. Both class budgets fit, but
+99 free bytes minus 80 overlapping bytes leaves 19. The device needs 20.
+Delay one writer and recheck the remaining peak. Independent devices can proceed.
+
+For an actual measurement use `observe(roots)` for each class. Pass all
+concurrent incremental peaks together. A missing observation blocks that
+allocation. Do not treat unknown existing demand as zero. Hold dependent
+writers until their overlap is bounded. Recheck current policy, measurements
+and active writers under local coordination immediately before allocation.
+A passing snapshot gives no cleanup rights or capacity reservation.
+
+After closeout, use `difference(before, after)` on observations of the same
+roots. Record scope, device, both readings and signed changes in allocated and
+free bytes. A missing observation or device change yields no comparison.
+Hard links within one scope count once. Sparse files use allocated blocks.
+Clones, snapshots, shared extents and runtime layers can distort attribution.
+Use supported provider measurements for layers outside visible roots. Mark
+unobservable usage unknown. A free-space increase alone cannot prove that
+this run reclaimed those bytes.

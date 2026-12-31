@@ -196,10 +196,31 @@ class Audit:
         return value
 
 
-def retention_level(check, consumer, revision, runner, review, expected):
+def local_name(path):
+    return path and all(re.fullmatch(r'[a-zA-Z0-9_][a-zA-Z0-9._-]*', part)
+                        for part in path.split('/'))
+
+
+def lifecycle_binding(check, consumer, runner, inputs, checks):
+    """Compare only caller-selected paths. A review cannot add files to read."""
+    paths = [*inputs, *checks, runner, 'retention.toml']
+    if (not inputs or not checks or len(paths) > MAX_ENTRIES
+            or len(set(paths)) != len(paths) or not all(map(local_name, paths))):
+        raise ValueError
+    binding = dict(runner=runner, covered=['registration', 'stop', 'recovery', 'hygiene', 'accounting'])
+    for group, names in [('inputs', inputs), ('checks', checks)]:
+        binding[group] = {}
+        for name in names:
+            content = check.read(consumer, name, 'lifecycle/' + group)
+            if not content or not content.strip():
+                raise ValueError
+            binding[group][name] = hashlib.sha256(content).hexdigest()
+    return binding
+
+
+def retention_level(check, consumer, revision, runner, review, expected, inputs=(), checks=()):
     """Read only explicitly selected files. Never infer enforcement from local declarations."""
-    if (not runner or any(not re.fullmatch(r'[a-zA-Z0-9_][a-zA-Z0-9._-]*', part)
-                          for part in runner.split('/')) or (review is None) != (expected is None)):
+    if not local_name(runner) or (review is None) != (expected is None):
         raise ValueError
     policy = check.read(consumer, 'retention.toml', 'retention/policy', optional=True)
     if policy is None:
@@ -224,6 +245,9 @@ def retention_level(check, consumer, revision, runner, review, expected):
     if not data or hashlib.sha256(data).hexdigest() != expected:
         raise ValueError
     evidence = tomllib.loads(data.decode())
+    if inputs or checks:
+        if evidence.pop('lifecycle', None) != lifecycle_binding(check, consumer, runner, inputs, checks):
+            raise ValueError
     required = ['capacity', 'cleanup', 'failure', 'holds', 'interruption', 'window']
     if (set(evidence) != {'revision', 'reviewer', 'record', 'runner_sha256',
                           'policy_sha256', 'checks', 'outcome'} or
@@ -237,7 +261,8 @@ def retention_level(check, consumer, revision, runner, review, expected):
     return 'enforced'
 
 
-def audit(consumer, source, revision, roles, runner=None, review=None, expected=None):
+def audit(consumer, source, revision, roles, runner=None, review=None, expected=None,
+          inputs=(), checks=()):
     check = Audit()
     report = {
         'schema_version': 1, 'bundle_files_compared': 0, 'declared_revision': None,
@@ -316,7 +341,10 @@ def audit(consumer, source, revision, roles, runner=None, review=None, expected=
                     additional_fields_changed=extra != template_extra,
                 )
         report['roles'].append(observed)
-    if any(arg is not None for arg in (runner, review, expected)):
+    if inputs or checks:
+        report['lifecycle'] = 'unverified'
+        report['limits'].append('Lifecycle review binds selected files only. No runner wiring or execution is inferred.')
+    if inputs or checks or any(arg is not None for arg in (runner, review, expected)):
         report['retention'] = 'unverified'
         report['limits'].append('Retention enforcement is attested by the supplied review, '
                                 'not independently executed or authenticated by this audit.')
@@ -324,9 +352,11 @@ def audit(consumer, source, revision, roles, runner=None, review=None, expected=
             try:
                 if LIFECYCLE not in bundle_files:
                     raise ValueError
-                level = retention_level(check, consumer, revision, runner, review, expected)
+                level = retention_level(check, consumer, revision, runner, review, expected, inputs, checks)
                 if not check.errors:
                     report['retention'] = level
+                    if (inputs or checks) and level == 'enforced':
+                        report['lifecycle'] = 'reviewed'
             except (ValueError, TypeError, RecursionError, OSError):
                 check.error('invalid_retention', 'retention')
     report['errors'] = sorted(check.errors, key=lambda item: (
@@ -343,9 +373,12 @@ def main():
     parser.add_argument('--retention-runner', help='Check retention for this consumer-relative entry point')
     parser.add_argument('--retention-review', help='External trusted review record, with --review-sha256')
     parser.add_argument('--review-sha256', help='Independent SHA-256 of the trusted review record')
+    parser.add_argument('--lifecycle-input', action='append', default=[], help='Selected runner input path')
+    parser.add_argument('--lifecycle-check', action='append', default=[], help='Selected check path')
     args = parser.parse_args()
     result = audit(args.consumer, args.source, args.revision, args.role,
-                   args.retention_runner, args.retention_review, args.review_sha256)
+                   args.retention_runner, args.retention_review, args.review_sha256,
+                   args.lifecycle_input, args.lifecycle_check)
     print(json.dumps(result, indent=2, sort_keys=True))
     return 1 if result['errors'] else 0
 

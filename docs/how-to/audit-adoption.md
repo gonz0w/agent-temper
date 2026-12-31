@@ -149,6 +149,58 @@ changed dependency, alternate invocation or bypass outside the selected files.
 Revoke stale approvals and repeat the review after any such change. Check
 each entry point separately. Overall policy conformance remains unverified.
 
+## Check lifecycle evidence
+
+Use this optional step for a runner that owns temporary resources. Keep one
+external review record. Have a separate reviewer trace the actual launch path
+and check the [resource contract](../reference/artifact-lifecycle.md#register-and-close-resources).
+Link the commands, environment, results, holds and limits from the same work
+item. Test refusal before acquisition, success, failure, cancellation, producer
+loss and recovery twice. Verify the original outcomes, protected dependencies,
+repository inventory and measured storage changes.
+
+For the fictional runner above, add
+`--lifecycle-input adapter.py --lifecycle-check tests/exercise.py` to the
+retention comparison. Repeat each option for all relevant inputs and checks.
+Extend the reviewed TOML as shown, then obtain its new trusted digest.
+
+```toml
+[lifecycle]
+runner = "checks.py"
+covered = ["registration", "stop", "recovery", "hygiene", "accounting"]
+[lifecycle.inputs]
+"adapter.py" = "<lowercase SHA-256 of adapter.py>"
+[lifecycle.checks]
+"tests/exercise.py" = "<lowercase SHA-256 of tests/exercise.py>"
+```
+
+Keep the coverage order shown. Select at least one input and one check.
+Use distinct, nonempty files under the consumer root, up to 32 including the
+runner and policy. Use simple path components starting with an ASCII letter,
+digit or underscore. Only letters, digits, underscores, dots and hyphens can
+follow. The auditor opens only paths you select for this comparison.
+
+Require no errors and `lifecycle` equal to `reviewed`. Without a matching
+record the result stays `unverified`. If you omit both options, use the
+original retention record and expect no lifecycle field. A reviewer must
+verify wiring and inputs outside this comparison separately. Repeat the
+affected checks and review when the runner, configuration, checks, provider
+or invocation changes. The auditor cannot confirm execution or completeness.
+
+In the [fictional projects](../../tests/test_lifecycle_projects.py), both
+`238c13e` and the current auditor accepted the same retention-only evidence.
+With lifecycle comparison selected, that evidence was insufficient in all
+three projects. The expanded records matched after these exercises.
+
+| Fictional project | Additional behavior exercised |
+| --- | --- |
+| Library | Run checks with real temporary logs and scratch. Retain failure diagnostics and retire one eligible log. |
+| Service | Stop a simulated container before releasing its scratch. Preserve the shared input. |
+| Image | Reconcile a simulated orphan VM. Preserve the backing input and unknown resource. |
+
+The fixtures use a fake provider and synthetic reviews. They establish no
+live shutdown, durable recovery, execution speed or disk savings.
+
 ## File contract and limits
 
 This version expects these upstream files, plus local `SOURCE.md` and

@@ -131,3 +131,16 @@ state before retiring disposable output. Hold uncertain results and dependencies
 If the provider cannot guarantee these conditions, use inspection only.
 The fake models these boundaries in one process. It cannot prove real shutdown,
 host locking or durable storage. Keep the project's existing log retention rules.
+
+## Extend an existing runner
+
+Start with one entry point. Keep the current policy and required checks.
+Test the adapter in an isolated store before enabling any cleanup. Obtain
+[lifecycle review](audit-adoption.md#check-lifecycle-evidence) for the exact
+inputs and checks. Leave unsupported resources under manual review.
+
+If the log window changes, use a separately approved migration that the
+runner supports. A policy edit alone cannot migrate a bound store. Verify
+compact reports, diagnostics, holds and rollback before switching. Keep the
+old store intact if migration is unavailable. Repeat the review for the new
+policy and runner together.
